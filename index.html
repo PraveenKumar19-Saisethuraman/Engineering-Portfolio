@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praveen Kumar Saisethuraman — Engineering portfolio</title>
+  <meta name="claude:search" content="An engineering portfolio for a mobility engineer, styled like a mechanical design portfolio: a large CAD render hero, numbered sections with a progress rail, interactive part callouts, and eleven project case studies with key figures, original plots and drawings. Covers railway diagnostics, EV powertrains, mechanical design and autonomy, with light and dark modes.">
+  <meta name="description" content="Engineering portfolio of Praveen Kumar Saisethuraman: railway diagnostics, EV powertrains, mechanical design and data-driven engineering. Milan, Italy.">
+  <meta name="theme-color" content="#F8F9FA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/renders.css">
+  <link rel="stylesheet" href="css/engineering.css">
+  <script>
+    /* Pick the theme before first paint: saved choice → host/page theme flag → device setting. */
+    (function () {
+      var r = document.documentElement, m = null;
+      try { m = localStorage.getItem('pks-theme'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        var h = r.getAttribute('data-theme');
+        m = h === 'dark' || h === 'light' ? h : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+      r.setAttribute('data-mode', m);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F52BA'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F8F9FA' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+<script>(function(){var m={"warar-energy": "projects/warar-energy.html", "wheel-flat-thesis": "projects/railway-wheel-flat-detection.html", "bhel-duct-gate": "projects/industrial-shaft-design.html", "incinerator": "projects/sanitary-napkin-incinerator.html", "train-vibration": "projects/railway-vibration-iso2631.html", "amphibious-hybrid": "projects/amphibious-phev-powertrain.html", "autonomous-mobility": "projects/autonomous-mobility-systems.html", "manila-electric-bus": "projects/manila-electric-bus-dynamics.html", "hybrid-truck-emissions": "projects/heavy-duty-hybrid-emissions.html", "genoa-line-1": "projects/genoa-ic-to-ev-transition.html", "axle-crack": "projects/railway-axle-failure-data-analysis.html", "battery-sizing": "projects/onboard-battery-storage-estimation.html"},k=location.hash.slice(1);if(m[k])location.replace(m[k]);})();</script>
+
+
+<!-- ===== Top bar ===== -->
+<header class="topbar">
+  <a href="#hero" class="mark" aria-label="Back to top">
+    <span class="mark-glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span>
+    <span class="mark-name">P. K. Saisethuraman</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+    <span class="knob" aria-hidden="true"></span>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z"/></svg>
+  </button>
+  <span class="coords mono">MILAN · 45.46°N 9.19°E</span>
+</header>
+
+<!-- ===== Floating progress indicator ===== -->
+<aside class="progress" aria-hidden="true">
+  <div class="progress-track"><div class="progress-fill"></div></div>
+  <ol class="progress-ticks"></ol>
+  <div class="progress-count mono"><span class="pc-cur">00</span><span class="pc-sep">/</span><span class="pc-tot">00</span></div>
+</aside>
+
+<main>
+
+<!-- ===== COVER ===== -->
+<section id="hero" class="hero hero-full" data-section="Intro">
+  <div class="hero-stage">
+    <img class="hero-bg" src="assets/covers/hero-mobility.jpg" width="2000" height="667" alt="Electric bus, electric truck, electric cargo two-wheeler and passenger train at a mobility hub at dusk, with an axle-box acceleration trace and spectrogram" decoding="async">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow mono" data-fade>Selected engineering works</p>
+      <h1 class="hero-title" data-split>Engineering <em>portfolio.</em></h1>
+      <p class="hero-sub" data-fade>
+        <strong>Praveen Kumar Saisethuraman</strong>
+        <span>Railway diagnostics, EV powertrains, mechanical design and data-driven engineering.</span>
+        <span class="mono">Milan, Italy</span>
+      </p>
+      <div class="hero-cta" data-fade>
+        <a href="#projects" class="btn btn-solid">Selected projects <span aria-hidden="true">↓</span></a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="about section" data-section="About">
+  <div class="sec-label mono"><span>01</span> About · 2026</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="statement" data-split>Engineer. <em>Researcher.</em></h2>
+      <p class="about-lede" data-fade>I am a Mobility Engineering graduate from Politecnico di Milano with a background in mechanical engineering and electric-vehicle product development. My work combines railway condition monitoring, vehicle dynamics, EV powertrain sizing, mechanical component design and data-driven diagnostics, using simulation, signal processing and machine learning on practical problems across road and rail.</p>
+    </div>
+    <div class="stat stat-hero" data-fade>
+      <div class="stat-num"><span data-count="9">0</span></div>
+      <div class="stat-lbl mono">Selected engineering projects</div>
+      <p class="stat-note">Industrial, academic and master's research.</p>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit" class="toolkit section" data-section="Toolkit">
+  <div class="sec-label mono"><span>02</span> Engineering toolkit</div>
+  <ul class="tool-grid" data-stagger>
+    <li><b>MATLAB</b></li> <li><b>Simulink / Stateflow</b></li> <li><b>Python</b></li> <li><b>C++</b></li>
+    <li><b>SolidWorks</b></li> <li><b>AutoCAD</b></li> <li><b>ANSYS</b></li> <li><b>ROS</b></li>
+    <li><b>Signal processing</b></li> <li><b>Machine learning</b></li> <li><b>Vehicle dynamics</b></li> <li><b>Battery &amp; powertrain sizing</b></li>
+    <li><b>Measurement uncertainty</b></li> <li><b>Well-to-wheel analysis</b></li> <li><b>EV testing &amp; homologation</b></li> <li><b>Advanced Excel</b></li>
+  </ul>
+</section>
+
+<section id="experience" class="experience section" data-section="Experience">
+  <div class="sec-label mono"><span>03</span> Experience · Education · Credential</div>
+  <div class="timeline-wrap">
+    <div class="tl-col">
+      <h3 class="tl-head mono">Experience</h3>
+      <ol class="timeline" data-stagger>
+        <li><span class="tl-yr mono">2025–2026</span><b>MSc Researcher · Lucchini RS collaboration</b><p>Politecnico di Milano | Thesis research</p><p>Automatic hybrid detection of railway wheel-flats from axle-box acceleration, combining signal processing, machine learning and physics-based validation.</p><a class="tl-link mono" href="projects/railway-wheel-flat-detection.html">View research →</a></li>
+        <li><span class="tl-yr mono">2022–2023</span><b>Warar Energy Private Limited</b><p>Electric vehicle product development | Vellore, India</p><p>Mechanical design, mechanical and electrical testing, electric two-wheeler homologation, part development and procurement, and cross-functional manufacturing coordination.</p><a class="tl-link mono" href="projects/warar-energy.html">View work →</a></li>
+        <li><span class="tl-yr mono">2022</span><b>Bharat Heavy Electricals Ltd. (BHEL)</b><p>Project training | BAP, Ranipet | 04 Apr–02 May 2022</p><p>Shaft and flange-coupling design for a high-width thermal-power-plant duct gate: load calculations, parametric SolidWorks models and drawings.</p><a class="tl-link mono" href="projects/industrial-shaft-design.html">View project →</a></li>
+        <li><span class="tl-yr mono">Oct–Dec 2021</span><b>Renault Nissan Automotive India Private Limited</b><p>Industrial Engineer Intern | Manufacturing Strategic Planning</p><p>Production-line optimization, time studies and bottleneck analysis for four-wheeler manufacturing.</p></li>
+      </ol>
+    </div>
+    <div class="tl-col">
+      <h3 class="tl-head mono">Education</h3>
+      <ol class="timeline" data-stagger>
+        <li><span class="tl-yr mono">2023–2026</span><b>MSc Mobility Engineering</b><p>Politecnico di Milano | 2023-2026</p></li>
+        <li><span class="tl-yr mono">2018–2022</span><b>BE Mechanical Engineering</b><p>Anna University | 2018-2022</p></li>
+        <li class="tl-cred"><span class="tl-yr mono">2022</span><span class="tl-tag mono">Credential</span> <b>3D Professional in CAD Modelling &amp; Simulation</b><p>CADD Centre Solutions, 2022</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTENTS ===== -->
+<div id="projects" class="projects-intro section" data-section="Projects">
+  <div class="sec-label mono"><span>04</span> Contents</div>
+  <h2 class="mega" data-split>Selected projects</h2>
+  <ol class="proj-index-list" data-stagger>
+    <li><a href="projects/railway-vibration-iso2631.html"><span class="toc-n">01</span><img class="toc-thumb" src="assets/covers/railway-vibration-iso2631.jpg" alt="" loading="lazy" decoding="async"><span class="toc-t"><b>Train vibration &amp; uncertainty</b><em class="mono">Measurement / Railway</em></span></a></li>
+    <li><a href="projects/railway-axle-failure-data-analysis.html"><span class="toc-n">02</span><img class="toc-thumb" src="assets/covers/railway-axle-failure-data-analysis.jpg" alt="" loading="lazy" decoding="async"><span class="toc-t"><b>Railway axle crack investigation</b><em class="mono">Lucchini RS / Industry-linked</em></span></a></li>
+    <li><a href="projects/manila-electric-bus-dynamics.html"><span class="toc-n">03</span><img class="toc-thumb" src="assets/covers/manila-electric-bus-dynamics.jpg" alt="" loading="lazy" decoding="async"><span class="toc-t"><b>Electric buses for Manila</b><em class="mono">Electric transit / Simulation</em></span></a></li>
+    <li><a href="projects/genoa-ic-to-ev-transition.html"><span class="toc-n">04</span><img class="toc-thumb" src="assets/covers/genoa-ic-to-ev-transition.jpg" alt="" loading="lazy" decoding="async"><span class="toc-t"><b>Genoa Line 1 electrification</b><em class="mono">Electric transit / Academic</em></span></a></li>
+    <li><a href="projects/onboard-battery-storage-estimation.html"><span class="toc-n">05</span><img class="toc-thumb" src="assets/covers/onboard-battery-storage-estimation.jpg" alt="" loading="lazy" decoding="async"><span class="toc-t"><b>On-board battery sizing</b><em class="mono">ATM Milan / Methodology</em></span></a></li>
+    <li><a href="projects/heavy-duty-hybrid-emissions.html"><span class="toc-n">06</span><img class="toc-thumb" src="assets/covers/heavy-duty-hybrid-emissions.jpg" alt="" loading="lazy" decoding="async"><span class="toc-t"><b>Heavy-duty hybrid emissions</b><em class="mono">Energy / Well-to-wheel</em></span></a></li>
+    <li><a href="projects/amphibious-phev-powertrain.html"><span class="toc-n">07</span><img class="toc-thumb" src="assets/covers/amphibious-phev-powertrain.jpg" alt="" loading="lazy" decoding="async"><span class="toc-t"><b>Amphibious vehicle powertrain</b><em class="mono">EV / Hybrid powertrain</em></span></a></li>
+    <li><a href="projects/autonomous-mobility-systems.html"><span class="toc-n">08</span><img class="toc-thumb" src="assets/covers/autonomous-mobility-systems.jpg" alt="" loading="lazy" decoding="async"><span class="toc-t"><b>Autonomous mobility systems</b><em class="mono">Autonomy / ROS · Stateflow</em></span></a></li>
+    <li><a href="projects/sanitary-napkin-incinerator.html"><span class="toc-n">09</span><img class="toc-thumb" src="assets/renders/incin-assembled.webp" alt="" loading="lazy" decoding="async"><span class="toc-t"><b>Sanitary waste incinerator</b><em class="mono">Design &amp; fabrication / Academic</em></span></a></li>
+  </ol>
+</div>
+
+
+</main>
+
+<footer id="contact" class="contact" data-section="Contact">
+  <div class="sec-label mono"><span>05</span> Contact / Mobility engineering</div>
+  <h2 class="contact-title" data-split>Engineering that <em>moves.</em></h2>
+  <p class="contact-who"><b>Praveen Kumar Saisethuraman</b><span>Milan, Italy | Mechanical Engineer focused on Mobility Engineering</span></p>
+  <ul class="contact-links" data-stagger>
+    <li class="has-copy"><a href="mailto:praveenkumar.saisethuraman@mail.polimi.it"><span class="mono">Email</span><b>praveenkumar.saisethuraman@mail.polimi.it</b></a><button type="button" class="copy-btn mono" data-copy="praveenkumar.saisethuraman@mail.polimi.it" aria-label="Copy email address">Copy</button></li>
+    <li class="has-copy"><a href="tel:+393513224497"><span class="mono">Phone</span><b>+39 3513224497</b></a><button type="button" class="copy-btn mono" data-copy="+39 3513224497" aria-label="Copy phone number">Copy</button></li>
+    <li><a href="https://www.linkedin.com/in/praveen-kumar-s" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>linkedin.com/in/praveen-kumar-s</b><i aria-hidden="true">↗</i></a></li>
+  </ul>
+  <div class="colophon mono">
+    <span>Selected works / 2026</span>
+    <a href="#hero">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
