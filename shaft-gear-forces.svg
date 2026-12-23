@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Gear force components for the wide-duct shaft study</title><desc id="desc">Tangential force 184.41 kilonewtons, radial force 67.11 kilonewtons, and reported torque 34 kilonewton metres.</desc>
+<rect width="960" height="500" rx="20" fill="#0a1525"/>
+<rect x="22" y="22" width="916" height="456" rx="16" fill="#12243a" stroke="#36546a"/>
+<text x="54" y="80" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#67e5cd" text-anchor="start">LOAD COMPONENTS</text>
+<text x="54" y="124" font-family="Arial, sans-serif" font-weight="700" font-size="31" fill="#f1f7ff" text-anchor="start">Forces from the gear-load calculation</text>
+<text x="54" y="154" font-family="Arial, sans-serif" font-weight="500" font-size="17" fill="#b8c9d8" text-anchor="start">Reported in the 2022 shaft design study · force magnitudes, kN</text>
+<text x="55" y="206" font-family="Arial, sans-serif" font-weight="600" font-size="21" fill="#f1f7ff" text-anchor="start">Tangential force</text>
+<rect x="55" y="225" width="715" height="28" rx="10" fill="#253d53" opacity="1" />
+<rect x="55" y="225" width="659.2542384999999" height="28" rx="10" fill="#67e5cd" opacity="1" />
+<text x="791" y="249" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#f1f7ff" text-anchor="start">184.41 kN</text>
+<text x="55" y="303" font-family="Arial, sans-serif" font-weight="600" font-size="21" fill="#f1f7ff" text-anchor="start">Radial force</text>
+<rect x="55" y="322" width="715" height="28" rx="10" fill="#253d53" opacity="1" />
+<rect x="55" y="322" width="239.90262725" height="28" rx="10" fill="#80adf8" opacity="1" />
+<text x="791" y="346" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#f1f7ff" text-anchor="start">67.11 kN</text>
+<text x="55" y="429" font-family="Arial, sans-serif" font-weight="500" font-size="16" fill="#b8c9d8" text-anchor="start">Design torque: 34 kN·m  |  Results reconstructed from the calculation chapter</text>
+</svg>

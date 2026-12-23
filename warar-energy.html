@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From component design to vehicle development — P. K. Saisethuraman</title>
+  <meta name="claude:search" content="An engineering portfolio for a mobility engineer, styled like a mechanical design portfolio: numbered sections, a progress rail, CAD renders with part callouts and a page per project with key figures, original plots, drawings and the full case-study write-up. Covers railway diagnostics, EV powertrains, mechanical design and autonomy, with light and dark modes.">
+  <meta name="description" content="Mechanical design for a commercial electric two-wheeler, then leading vehicle testing, homologation support, part development and purchasing in a start-up R&amp;D team.">
+  <meta name="theme-color" content="#F8F9FA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/theme-dark.css">
+  <link rel="stylesheet" href="../css/renders.css">
+  <link rel="stylesheet" href="../css/engineering.css">
+  
+<script>
+    /* Pick the theme before first paint: saved choice → host/page theme flag → device setting. */
+    (function () {
+      var r = document.documentElement, m = null;
+      try { m = localStorage.getItem('pks-theme'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        var h = r.getAttribute('data-theme');
+        m = h === 'dark' || h === 'light' ? h : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+      r.setAttribute('data-mode', m);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F52BA'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F8F9FA' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="../index.html" class="mark" aria-label="Back to top">
+    <span class="mark-glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span>
+    <span class="mark-name">P. K. Saisethuraman</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+    <span class="knob" aria-hidden="true"></span>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z"/></svg>
+  </button>
+  <span class="coords mono">MILAN · 45.46°N 9.19°E</span>
+</header>
+<aside class="progress" aria-hidden="true">
+  <div class="progress-track"><div class="progress-fill"></div></div>
+  <ol class="progress-ticks"></ol>
+  <div class="progress-count mono"><span class="pc-cur">00</span><span class="pc-sep">/</span><span class="pc-tot">00</span></div>
+</aside>
+<main>
+<section id="top" class="project section art-head" data-section="Exp Overview"><div class="art-top"><a class="back mono" href="../index.html#experience">← Experience</a><button type="button" class="share-btn mono" data-key="warar-energy">Copy link to this project</button></div><header class="proj-head"><div class="proj-index mono"><b>Warar Energy · Experience</b> / Professional experience · August 2022 – September 2023 · Vellore, India</div><h1 class="proj-title" data-split>From component design to vehicle development</h1><p class="proj-lede" data-fade>Mechanical design for a commercial electric two-wheeler, then leading vehicle testing, homologation support, part development and purchasing in a start-up R&D team.</p><div class="spec-row" data-fade><div><span class="mono">Procurement cost</span><b>−18–20%</b></div><div><span class="mono">BOM</span><b>240 items</b></div><div><span class="mono">Critical parts</span><b>70% streamlined</b></div><div><span class="mono">Test team</span><b>2–3 engineers</b></div></div></header><p class="slide-k mono">Test equipment designed at Warar</p><h3 class="slide-h" data-split>Chassis dynamometer fixture.</h3><div class="proj-grid">
+    <figure class="stage stage-xl" data-glide>
+      <div class="turntable">
+        <div class="render" data-bom="#bom01"><div class="render-canvas" style="aspect-ratio:2684/1917;--ar:1.4001"><img class="base" src="../assets/renders/dyno-assembly.webp" width="2684" height="1917" alt="Chassis dynamometer: electric two-wheeler held on the mobile test fixture" loading="lazy" decoding="async"><div class="hs-layer"><button type="button" class="hs" data-part="adj" style="left:48.5%;top:56.0%" aria-label="01 Adjustable clamp"><span class="hs-dot"></span><span class="hs-n">01</span></button><button type="button" class="hs" data-part="front" style="left:82.3%;top:70.2%" aria-label="02 Front tyre clamp"><span class="hs-dot"></span><span class="hs-n">02</span></button><button type="button" class="hs" data-part="wheel" style="left:21.4%;top:59.7%" aria-label="03 Hub-motor wheel"><span class="hs-dot"></span><span class="hs-n">03</span></button><button type="button" class="hs" data-part="bed" style="left:54.2%;top:84.1%" aria-label="04 Mobile bed"><span class="hs-dot"></span><span class="hs-n">04</span></button></div></div></div>
+      </div>
+      <figcaption class="fig mono">CAD presentation image based on the original SolidWorks model.</figcaption>
+    </figure>
+    <aside class="bom" id="bom01" data-fade>
+      <h3 class="bom-h mono">Mechanical architecture <span>04 items</span></h3>
+      <ol>
+        <li data-part="adj"><span class="mono">01</span> Adjustable clamp<i>Locates the central vehicle interface.</i></li>
+        <li data-part="front"><span class="mono">02</span> Front tyre clamp<i>Positions the front wheel on the rig.</i></li>
+        <li data-part="wheel"><span class="mono">03</span> Hub-motor wheel<i>Rear wheel-contact and supporting clamp.</i></li>
+        <li data-part="bed"><span class="mono">04</span> Mobile bed<i>Structural frame and castors.</i></li>
+      </ol>
+      <p class="bom-note mono">Component names are taken from the original dynamometer BOM.</p>
+    </aside>
+  </div>
+
+  <dl class="art-meta" data-fade><div><dt class="mono">Company</dt><dd>Warar Energy Private Limited · Vellore, India</dd></div><div><dt class="mono">Period</dt><dd>August 2022 – September 2023</dd></div><div><dt class="mono">Roles</dt><dd>Mechanical Design Engineer (Aug–Dec 2022) → Team Leader – Operations (Jan–Sep 2023)</dd></div><div><dt class="mono">Focus</dt><dd>Component design, vehicle testing, homologation, part development and purchasing</dd></div></dl><div class="art-body art-intro"><p>My professional journey at Warar Energy began with hands-on mechanical design for a commercial electric two-wheeler. In a lean start-up R&amp;D environment, I progressed from developing individual mechanical interfaces to coordinating component development, vehicle testing, regulatory compliance activities and procurement. The experience connected design intent with physical manufacturing, real-world operating behaviour and commercial feasibility.</p>
+</div><nav class="art-toc mono" aria-label="On this page"><a href="#s1">01 · Product concept and engineering objective</a><a href="#s2">02 · Career progression</a><a href="#s3">03 · Mechanical powertrain components</a><a href="#s4">04 · Motor mounting and ICE-to-EV retrofit</a><a href="#s5">05 · Tolerances, GD&amp;T and manufacturing</a><a href="#s6">06 · Vehicle testing and performance evaluation</a><a href="#s7">07 · IoT data acquisition and analysis</a><a href="#s8">08 · Homologation and standards</a><a href="#s9">09 · Part development and purchasing</a><a href="#s10">10 · Achievements and competencies</a></nav></section>
+<section id="s1" class="art-sec section" data-section="01 Product concept and en"><div class="sec-label mono"><span>01</span> Product concept and engineering objective</div><div class="art-body">
+<h3>A load-oriented electric two-wheeler for affordable local transportation</h3>
+<p>Warar Energy was developing a commercial battery-electric two-wheeler for small businesses, retailers and rural communities in India. The intention was to support the transportation of goods on varied roads and gradients while keeping the vehicle commercially accessible. Higher wheel torque, payload capability, energy efficiency, durability and cost were therefore interconnected product objectives.</p>
+<p>The initial benchmarking prototype used an existing internal-combustion-engine (ICE) vehicle as the starting platform. Replacing the engine with an electric motor required careful management of the original chassis interfaces and the new traction components. The final drive was a chain-and-sprocket reduction rather than a belt drive.</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Conceptual powertrain energy and torque flow" src="../assets/figures/warar-powertrain-flow.png"><figcaption class="mono">Figure 1. Conceptual powertrain energy and torque flow; actual component specifications are confidential.</figcaption></figure>
+<h3>Why the reduction drive mattered</h3>
+<p>A smaller driving sprocket and larger driven sprocket increase wheel torque at the expense of rotational speed. The ratio <code>i = Z_driven / Z_drive</code>, and wheel torque is approximately <code>T_motor × i × η</code>, where η is the transmission efficiency. This supports vehicle launch and grade climbing; the transmission does not create additional power.</p>
+</div></section><section id="s2" class="art-sec section" data-section="02 Career progression"><div class="sec-label mono"><span>02</span> Career progression</div><div class="art-body">
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Development of responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mechanical design</strong> · Aug – Dec 2022</td>
+<td>Designed shaft, coupling and mounting plate; prepared drawings and considered fit, loading and manufacturability.</td>
+</tr>
+<tr>
+<td><strong>Component development</strong></td>
+<td>Coordinated material and tolerance selection, manufacturing and physical part development.</td>
+</tr>
+<tr>
+<td><strong>Operations leadership</strong> · Jan – Sep 2023</td>
+<td>Directed testing activities, supported homologation and led purchasing and part development.</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="s3" class="art-sec section" data-section="03 Mechanical powertrain "><div class="sec-label mono"><span>03</span> Mechanical powertrain components</div><div class="art-body">
+<h3>Shaft and coupling design for a chain-driven traction system</h3>
+<p>During my initial design assignment, I translated functional powertrain requirements into mechanical components that could be manufactured and integrated into the vehicle. My first three principal assignments were the motor shaft, the motor-to-sprocket coupling and the motor mounting plate.</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Illustrative shaft, coupling and sprocket interface" src="../assets/figures/warar-shaft-coupling.png"><figcaption class="mono">Figure 2. Illustrative shaft, coupling and sprocket interface. Geometry and attachment method are schematic.</figcaption></figure>
+<h3>Motor shaft design</h3>
+<p>The shaft provides a torque-transmitting connection within the electric drivetrain. The design required attention to mating interfaces, functional dimensions, material selection and manufacturing accuracy. Relevant mechanical considerations include combined torsional and bending loads, changes in shaft section, cyclic loading, fatigue, and alignment.</p>
+<p>For a solid circular shaft, maximum torsional shear stress is <code>τ = 16T / (πd³)</code>, while bending stress is <code>σ = 32M / (πd³)</code>. These relationships explain the importance of diameter and operating loads; they are illustrative engineering principles rather than recorded Warar calculations.</p>
+<h3>Motor-to-sprocket coupling</h3>
+<p>I developed the coupling that connected the traction motor output shaft to the driving sprocket, allowing motor torque to pass through the chain to the rear-wheel sprocket. Key considerations were compatibility of mating features, rotational alignment, secure torque transmission, axial retention and component fitment. Inadequate alignment can contribute to chain wear, vibration and increased loads.</p>
+<p>The effective tangential chain force is <code>T / r</code>, where r is the sprocket pitch radius. It represents the difference between tight-side and slack-side chain tension; bearing and mounting loads also depend on pretension and geometry.</p>
+<blockquote>
+<p><strong>Engineering value:</strong> mechanical interface design, power transmission, CAD-based component development and manufacturable fitment.</p>
+</blockquote>
+</div></section><section id="s4" class="art-sec section" data-section="04 Motor mounting and ICE"><div class="sec-label mono"><span>04</span> Motor mounting and ICE-to-EV retrofit</div><div class="art-body">
+<h3>Adapting existing chassis interfaces to a new electric traction architecture</h3>
+<p>The original vehicle chassis had mounting points intended for its internal combustion engine. The replacement electric motor did not share the same mounting geometry. I designed a customised mounting adapter plate that connected the motor to the existing chassis and enabled the retrofit prototype to retain its original mounting locations.</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Conceptual motor mounting interface and loading directions" src="../assets/figures/warar-motor-mount.png"><figcaption class="mono">Figure 3. Conceptual motor mounting interface and representative loading directions; not a Warar Energy production drawing.</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Design consideration</th>
+<th>Engineering relevance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Packaging and hole positions</strong></td>
+<td>Match existing chassis locations and motor interfaces, while allowing assembly access.</td>
+</tr>
+<tr>
+<td><strong>Load transfer</strong></td>
+<td>Support motor mass and inertia, torque reaction and chain-induced forces.</td>
+</tr>
+<tr>
+<td><strong>Dynamic operation</strong></td>
+<td>Withstand vibration and repeated road shocks while maintaining mechanical integrity.</td>
+</tr>
+<tr>
+<td><strong>Drivetrain alignment</strong></td>
+<td>Preserve motor and sprocket positioning to support consistent chain engagement.</td>
+</tr>
+<tr>
+<td><strong>Material and production</strong></td>
+<td>Balance structural strength, stiffness, manufacturability, cost and availability.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A rigid mounting plate transmits and redistributes loads; it does not automatically provide vibration isolation. Its stiffness, geometry and attachment design influence vibration response, while damping requires appropriate materials or isolation features. My vehicle testing subsequently assessed the behaviour of the mounting and drivetrain on uneven road surfaces.</p>
+<blockquote>
+<p><strong>Engineering value:</strong> packaging, retrofit integration, structural interfaces, load-path understanding and prototype development.</p>
+</blockquote>
+</div></section><section id="s5" class="art-sec section" data-section="05 Tolerances, GD&amp;amp;T a"><div class="sec-label mono"><span>05</span> Tolerances, GD&amp;T and manufacturing</div><div class="art-body">
+<h3>Functional tolerances and GD&amp;T</h3>
+<p>I prepared engineering drawings and selected functional dimensional tolerances to communicate design intent to manufacturing teams. The purpose was to achieve reliable fitment and alignment without imposing unnecessary manufacturing costs. ISO 286 provides the limits-and-fits framework; ISO 1101 defines geometrical tolerancing principles.</p>
+<p>For example, a shaft diameter of 20.00 ± 0.02 mm permits dimensions between 19.98 and 20.02 mm (an illustrative example, not a company specification). Clearance, transition and interference fits can be selected depending on assembly and retention needs.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Geometric control</th>
+<th>Relevance to shaft, coupling and mount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flatness</strong></td>
+<td>Mounting surface contact and assembly stability.</td>
+</tr>
+<tr>
+<td><strong>Perpendicularity / parallelism</strong></td>
+<td>Orientation of shaft features and mounting surfaces.</td>
+</tr>
+<tr>
+<td><strong>Position</strong></td>
+<td>Hole-pattern accuracy relative to datum references.</td>
+</tr>
+<tr>
+<td><strong>Circularity / circular runout</strong></td>
+<td>Roundness and rotational accuracy of shaft and bore surfaces.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Component development and manufacturing</h3>
+<p>My responsibilities extended beyond CAD. I took the drawings to manufacturing teams, discussed how the parts could be produced and selected material and tolerance requirements based on functionality, production feasibility and availability. This created a link between design requirements and physical prototype components.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Selection dimension</th>
+<th>What it means for the design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mechanical properties</strong></td>
+<td>Strength, stiffness, fatigue resistance and wear behaviour.</td>
+</tr>
+<tr>
+<td><strong>Manufacturing feasibility</strong></td>
+<td>Ability to produce and inspect the specified geometry and tolerances.</td>
+</tr>
+<tr>
+<td><strong>Commercial feasibility</strong></td>
+<td>Material availability, lead time, price and transportation.</td>
+</tr>
+<tr>
+<td><strong>Assembly</strong></td>
+<td>Fitment, accessibility and compatibility with adjoining parts.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This work is relevant to design for manufacturing (DFM), design for assembly (DFA) and new product development (NPD).</p>
+</div></section><section id="s6" class="art-sec section" data-section="06 Vehicle testing and pe"><div class="sec-label mono"><span>06</span> Vehicle testing and performance evaluation</div><div class="art-body">
+<h3>Mechanical and electrical evaluation under representative operating conditions</h3>
+<p>After the design and assembly stages, I progressed to leading vehicle testing activities with two to three team members. The objective was to evaluate the commercial electric two-wheeler in realistic operating conditions and support homologation preparation under India's Central Motor Vehicles Rules (CMVR). Tests considered empty, partial and full-payload operation, varying road conditions and temperatures.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Test area</th>
+<th>What I evaluated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gradeability</strong></td>
+<td>Hill-climbing capability and vehicle response on gradients at different payloads.</td>
+</tr>
+<tr>
+<td><strong>Range</strong></td>
+<td>Distance achievable from a fully charged battery and the influence of load and operating conditions.</td>
+</tr>
+<tr>
+<td><strong>Traction motor performance</strong></td>
+<td>Voltage, current, temperature and observed performance under varying demand.</td>
+</tr>
+<tr>
+<td><strong>Battery performance</strong></td>
+<td>Voltage, current, temperature and reported battery condition indicators during operation.</td>
+</tr>
+<tr>
+<td><strong>Mechanical durability</strong></td>
+<td>Behaviour of the motor mount, shaft and chain-drive interfaces on uneven roads; battery enclosure retention and vibration effects.</td>
+</tr>
+<tr>
+<td><strong>Thermal behaviour</strong></td>
+<td>Temperature rise and potential loss of performance during differing road, load and ambient conditions.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Test conditions and engineering interpretation</h3>
+<p>Payload affects tractive demand, energy consumption, gradient performance and mechanical loading. Comparing results across empty, partial and full-load conditions helps reveal whether the vehicle maintains the intended capability. Road irregularity introduces additional dynamic loading at the chassis, motor mount and battery enclosure. Temperature variation can affect motor and battery performance, making thermal monitoring important.</p>
+<h3>Test interpretation and design feedback</h3>
+<p>Testing provided a practical means of reviewing the components developed during the design stage. Motor-mount and coupling behaviour could be observed alongside thermal and electrical measurements to understand whether the drivetrain remained stable under operational demand. Results from loaded and unloaded runs could be compared to distinguish load-related effects from road or environmental influences.</p>
+<p>My role was to guide the team, oversee the execution of the vehicle tests, collect operational observations and analyse the recorded information. Actual gradient angles, test distances, loads, temperature limits and results are confidential.</p>
+<blockquote>
+<p><strong>Engineering value:</strong> vehicle-level verification, EV performance evaluation, payload and thermal sensitivity, and mechanical integration assessment.</p>
+</blockquote>
+</div></section><section id="s7" class="art-sec section" data-section="07 IoT data acquisition a"><div class="sec-label mono"><span>07</span> IoT data acquisition and analysis</div><div class="art-body">
+<p>During vehicle testing, an IoT-based monitoring system collected motor and battery data. I processed and visualised these measurements to evaluate the electric powertrain under different operating conditions and understand the relationship between load, temperature and observed performance.</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Conceptual test-data workflow" src="../assets/figures/warar-iot-workflow.png"><figcaption class="mono">Figure 4. Conceptual test-data workflow, based on the vehicle monitoring system.</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Data source</th>
+<th>Signals and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Traction motor</strong></td>
+<td>Voltage, current and temperature; indicators of electrical demand and thermal behaviour.</td>
+</tr>
+<tr>
+<td><strong>Battery / BMS</strong></td>
+<td>Voltage, current, temperature and reported SOC/SOH; indicators of available energy and battery condition.</td>
+</tr>
+<tr>
+<td><strong>Vehicle test context</strong></td>
+<td>Payload, road/gradient and ambient conditions used to interpret measurements.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Electrical power can be estimated as <code>P = V × I</code> for DC measurements, and energy by integrating power over time. Energy per kilometre requires distance. True motor efficiency requires mechanical output power (torque × angular speed) as well as electrical input power. SOC and SOH are estimates, not direct measurements.</p>
+<h3>Performance indicators</h3>
+<p>For comparable tests, useful derived indicators include peak current, maximum temperature, temperature rise, mean electrical power and total energy consumed. Comparing these indicators by payload and road condition supports engineering decisions.</p>
+</div></section><section id="s8" class="art-sec section" data-section="08 Homologation and stand"><div class="sec-label mono"><span>08</span> Homologation and standards</div><div class="art-body">
+<p>I supported compliance-oriented testing and regulatory approval activities for the electric two-wheeler under CMVR. The references below give the engineering and homologation context of the work.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Technical scope / relevance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CMVR</strong></td>
+<td>Indian vehicle regulatory framework for type approval and compliance.</td>
+</tr>
+<tr>
+<td><strong>AIS-003 / AIS-049 (Rev. 1)</strong></td>
+<td>Gradeability and electric powertrain vehicle type approval context.</td>
+</tr>
+<tr>
+<td><strong>AIS-039 / AIS-040 / AIS-041</strong></td>
+<td>Electrical energy consumption, range and net / maximum 30-minute power.</td>
+</tr>
+<tr>
+<td><strong>AIS-156 (2020; 2022 amendments)</strong></td>
+<td>L-category electric powertrain and rechargeable energy storage system safety.</td>
+</tr>
+<tr>
+<td><strong>ISO 13063-1:2022</strong></td>
+<td>Electric mopeds and motorcycles: on-board rechargeable energy storage system safety.</td>
+</tr>
+<tr>
+<td><strong>ISO 13064-1 / -2:2012</strong></td>
+<td>Electric mopeds and motorcycles: reference energy consumption, range and road operating performance.</td>
+</tr>
+<tr>
+<td><strong>ISO 23280:2022</strong></td>
+<td>Electric mopeds and motorcycles: test method for energy performance on a motor dynamometer.</td>
+</tr>
+<tr>
+<td><strong>ISO 286-1 / -2; ISO 1101:2017</strong></td>
+<td>Limits and fits; geometrical tolerancing of manufactured parts.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Internal validation versus type approval</h3>
+<p>Development testing provides engineering evidence about vehicle performance, integration and potential issues. Formal type approval is a separate process involving the applicable regulations, documented test procedures and authorised testing or approval bodies. My role was vehicle testing and homologation support, not certification authority.</p>
+</div></section><section id="s9" class="art-sec section" data-section="09 Part development and p"><div class="sec-label mono"><span>09</span> Part development and purchasing</div><div class="art-body">
+<h3>Connecting design feasibility with supply-chain and product cost objectives</h3>
+<p>As team lead, I received component drawings from the design team and worked with manufacturing and supplier teams to develop and procure the required parts. My responsibilities covered mechanical and fabricated parts, plastics, electronics, fasteners, batteries and traction motors. The work required understanding technical requirements as well as the commercial impact of purchasing decisions.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Sourcing criterion</th>
+<th>Decision consideration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Technical suitability</strong></td>
+<td>Component specifications, material and functional compatibility.</td>
+</tr>
+<tr>
+<td><strong>Availability and lead time</strong></td>
+<td>Supplier readiness, manufacturing capacity and project delivery needs.</td>
+</tr>
+<tr>
+<td><strong>Cost and logistics</strong></td>
+<td>Quoted component price, manufacturing cost and transportation cost.</td>
+</tr>
+<tr>
+<td><strong>Quality and consistency</strong></td>
+<td>Ability to meet drawing requirements and provide reliable supply.</td>
+</tr>
+<tr>
+<td><strong>Supplier relationship</strong></td>
+<td>Communication, coordination and long-term sourcing opportunities.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>BOM and supplier network development</h3>
+<p>I compiled a detailed bill of materials (BOM) covering 240 items and established a nationwide master supplier list. The work included identifying component sources and developing distributor sourcing channels. Sourcing and ordering were streamlined for 70% of critical parts, and critical Class A components were delivered on time.</p>
+<h3>Team leadership and cross-functional coordination</h3>
+<p>The start-up structure required me to work across R&amp;D design, assembly, testing, manufacturing and procurement. I supervised two to three team members in testing, communicated technical instructions and coordinated supplier and manufacturing inputs. This broadened my experience from component design to cross-functional engineering operations.</p>
+<blockquote>
+<p><strong>Engineering value:</strong> supplier development, technical purchasing, BOM management, project coordination and cost engineering.</p>
+</blockquote>
+</div></section><section id="s10" class="art-sec section" data-section="10 Achievements and compe"><div class="sec-label mono"><span>10</span> Achievements and competencies</div><div class="art-body">
+<h3>A measurable contribution to an affordable electric mobility product</h3>
+<p>My procurement work reduced sourcing costs by 18–20% through supplier selection and distributor sourcing channels, considering component pricing, availability and logistics. I received company recognition for the cost-reduction contribution.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>18–20% cost reduction</strong></td>
+<td>Sourcing cost improvement through supplier and distributor development.</td>
+</tr>
+<tr>
+<td><strong>240 BOM items</strong></td>
+<td>Detailed component-level bill of materials.</td>
+</tr>
+<tr>
+<td><strong>70% of critical parts</strong></td>
+<td>Streamlined procurement and ordering processes.</td>
+</tr>
+<tr>
+<td><strong>On-time Class A parts</strong></td>
+<td>Critical components delivered against project deadlines.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Relevance to future engineering roles</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Target discipline</th>
+<th>Relevant experience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mechanical / Product Engineering</strong></td>
+<td>Powertrain interfaces, CAD, drawings, tolerances, material selection and prototype integration.</td>
+</tr>
+<tr>
+<td><strong>EV / Test &amp; Validation</strong></td>
+<td>Gradeability, range, payload, thermal behaviour, IoT-based data and vehicle evaluation.</td>
+</tr>
+<tr>
+<td><strong>Systems / Homologation</strong></td>
+<td>Mechanical–electrical integration, compliance-oriented validation and cross-functional coordination.</td>
+</tr>
+<tr>
+<td><strong>Supplier / Industrialisation</strong></td>
+<td>Part development, sourcing, BOM, cost optimisation and manufacturing coordination.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Diagrams are conceptual illustrations, not proprietary company drawings or test results. Vehicle specifications, raw measurements, drawing tolerances and cost baselines are intentionally excluded.</p></div></section>
+<nav class="pager" aria-label="More"><a href="../index.html#experience"><span class="mono">← Back</span><b>Experience</b></a><a href="../index.html#projects" class="pg-all mono">All projects</a><span></span></nav>
+</main>
+
+<footer id="contact" class="contact" data-section="Contact">
+  <div class="sec-label mono"><span>05</span> Contact / Mobility engineering</div>
+  <h2 class="contact-title" data-split>Engineering that <em>moves.</em></h2>
+  <p class="contact-who"><b>Praveen Kumar Saisethuraman</b><span>Milan, Italy | Mechanical Engineer focused on Mobility Engineering</span></p>
+  <ul class="contact-links" data-stagger>
+    <li class="has-copy"><a href="mailto:praveenkumar.saisethuraman@mail.polimi.it"><span class="mono">Email</span><b>praveenkumar.saisethuraman@mail.polimi.it</b></a><button type="button" class="copy-btn mono" data-copy="praveenkumar.saisethuraman@mail.polimi.it" aria-label="Copy email address">Copy</button></li>
+    <li class="has-copy"><a href="tel:+393513224497"><span class="mono">Phone</span><b>+39 3513224497</b></a><button type="button" class="copy-btn mono" data-copy="+39 3513224497" aria-label="Copy phone number">Copy</button></li>
+    <li><a href="https://www.linkedin.com/in/praveen-kumar-s" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>linkedin.com/in/praveen-kumar-s</b><i aria-hidden="true">↗</i></a></li>
+  </ul>
+  <div class="colophon mono">
+    <span>Selected works / 2026</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.share-btn').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.dataset.key, base=/github\.io$/.test(location.hostname)?location.href.split('#')[0]:'https://claude.ai/artifact/8USMaJxMSTypnPHP7gJcKE#'+k, label=b.textContent;
+  function done(t){b.textContent=t;setTimeout(function(){b.textContent=label},1800)}
+  try{navigator.clipboard.writeText(base).then(function(){done('Link copied')},function(){done(base)})}catch(e){done(base)}
+})});
+</script>
+<script src="../js/vendor/gsap.min.js"></script>
+<script src="../js/vendor/ScrollTrigger.min.js"></script>
+<script src="../js/vendor/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

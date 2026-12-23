@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electric bus dynamics, Manila — P. K. Saisethuraman</title>
+  <meta name="claude:search" content="An engineering portfolio for a mobility engineer, styled like a mechanical design portfolio: numbered sections, a progress rail, CAD renders with part callouts and a page per project with key figures, original plots, drawings and the full case-study write-up. Covers railway diagnostics, EV powertrains, mechanical design and autonomy, with light and dark modes.">
+  <meta name="description" content="Replacing diesel jeepneys on the Divisoria–Baclaran corridor with eCitaro buses: route, drive cycle, regen, ride comfort and charging.">
+  <meta name="theme-color" content="#F8F9FA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/theme-dark.css">
+  <link rel="stylesheet" href="../css/renders.css">
+  <link rel="stylesheet" href="../css/engineering.css">
+  
+<script>
+    /* Pick the theme before first paint: saved choice → host/page theme flag → device setting. */
+    (function () {
+      var r = document.documentElement, m = null;
+      try { m = localStorage.getItem('pks-theme'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        var h = r.getAttribute('data-theme');
+        m = h === 'dark' || h === 'light' ? h : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+      r.setAttribute('data-mode', m);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F52BA'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F8F9FA' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="../index.html" class="mark" aria-label="Back to top">
+    <span class="mark-glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span>
+    <span class="mark-name">P. K. Saisethuraman</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+    <span class="knob" aria-hidden="true"></span>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z"/></svg>
+  </button>
+  <span class="coords mono">MILAN · 45.46°N 9.19°E</span>
+</header>
+<aside class="progress" aria-hidden="true">
+  <div class="progress-track"><div class="progress-fill"></div></div>
+  <ol class="progress-ticks"></ol>
+  <div class="progress-count mono"><span class="pc-cur">00</span><span class="pc-sep">/</span><span class="pc-tot">00</span></div>
+</aside>
+<main>
+<section id="top" class="project section art-head" data-section="03 Overview"><div class="art-top"><a class="back mono" href="../index.html#projects">← Selected projects</a><button type="button" class="share-btn mono" data-key="manila-electric-bus">Copy link to this project</button></div><header class="proj-head"><div class="proj-index mono"><b>03</b> / MSc team project · Ground Transportation Systems · Politecnico di Milano</div><h1 class="proj-title" data-split>Electric bus dynamics, Manila</h1><p class="proj-lede" data-fade>Replacing diesel jeepneys on the Divisoria–Baclaran corridor with eCitaro buses: route, drive cycle, regen, ride comfort and charging.</p><div class="spec-row" data-fade><div><span class="mono">Corridor</span><b>10.3 km</b></div><div><span class="mono">Trip time</span><b>42 vs 83 min</b></div><div><span class="mono">Chargers</span><b>2 pantograph + 4 depot</b></div><div><span class="mono">Comfort</span><b>Quarter-car model</b></div></div></header><figure class="cover" data-fade><img src="../assets/covers/manila-electric-bus-dynamics.jpg" alt="Project cover image: Electric buses for Manila" decoding="async"><figcaption class="mono">Cover image · illustrative</figcaption></figure><dl class="art-meta" data-fade><div><dt class="mono">Project type</dt><dd>Academic group project</dd></div><div><dt class="mono">Context</dt><dd>Dynamics, Control &amp; Diagnostics of Ground Transportation Systems · Politecnico di Milano</dd></div><div><dt class="mono">Engineering tools</dt><dd>Vehicle Dynamics, MATLAB/Simulink, Quarter-Car Model, Route Planning, Charging Infrastructure, Environmental Analysis</dd></div><div><dt class="mono">Publication</dt><dd>Selected academic results and cropped figures only; original report and source files not hosted.</dd></div></dl><div class="art-body art-intro"></div><nav class="art-toc mono" aria-label="On this page"><a href="#s1">01 · Abstract</a><a href="#s2">02 · The transport-engineering problem</a><a href="#s3">03 · Longitudinal vehicle simulation</a><a href="#s4">04 · Road excitation and passenger comfort</a><a href="#s5">05 · Charging, operations and environmental scenario</a><a href="#s6">06 · Selected results and engineering implications</a><a href="#s7">07 · Limitations</a><a href="#s8">08 · Conclusion</a></nav></section>
+<section id="s1" class="art-sec section" data-section="01 Abstract"><div class="sec-label mono"><span>01</span> Abstract</div><div class="art-body">
+<p>The case study explored an electric-bus alternative to diesel jeepney service in Manila, considering <strong>route selection, longitudinal vehicle dynamics, regenerative braking, suspension response, charging infrastructure, fleet operations and environmental effects</strong>. The selected bus platform was the Mercedes-Benz eCitaro family. The study is a <strong>proposed service transition evaluated through models and estimates</strong>; no route was commissioned or independently field-validated.</p>
+</div></section><section id="s2" class="art-sec section" data-section="02 The transport-engineer"><div class="sec-label mono"><span>02</span> The transport-engineering problem</div><div class="art-body">
+<p>The group examined the <strong>Divisoria–Baclaran corridor</strong>, a busy urban connection with numerous passenger stops and severe congestion exposure. The existing jeepney routing was estimated at <strong>11 km and 83 minutes</strong>, while the proposed electric-bus route was described as <strong>10.3 km and approximately 42 minutes</strong> (report p. 13 and poster). The different travel times combine route and scenario assumptions; they are not observed before-and-after performance following implementation. The group considered service coverage, road grades, curvature, dwell events and traffic-congestion points (pp. 13–16).</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" src="../assets/figures/manila-divisoria-baclaran-route.png" alt="Figure 1 — original engineering figure" ><figcaption class="mono">Figure 1. Proposed Divisoria–Baclaran corridor from the group report, p. 13. This is a scenario route map, not an implemented service.</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" src="../assets/figures/manila-route-travel-time.svg" alt="Figure 2 — original engineering figure" ><figcaption class="mono">Figure 2. Existing/proposed route-time assumptions reported in the study; projected values, not direct field measurements.</figcaption></figure>
+</div></section><section id="s3" class="art-sec section" data-section="03 Longitudinal vehicle s"><div class="sec-label mono"><span>03</span> Longitudinal vehicle simulation</div><div class="art-body">
+<p>A <strong>distance- and time-dependent drive cycle</strong> was developed to capture accelerations, decelerations, stops, speed-limit changes and road inclination. The workflow treated the balance of aerodynamic, rolling, grade, curvature and acceleration-related forces, then calculated wheel torque, motor power and cumulative energy. Regenerative braking appears as negative tractive power during deceleration, subject to the model's assumed limits (report pp. 19–35). The purpose was to determine whether the electric bus could meet the proposed duty cycle and how duty-cycle shape affects energy and charging demand.</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" src="../assets/figures/manila-driving-cycle.png" alt="Figure 3 — original engineering figure" ><figcaption class="mono">Figure 3. Original route speed/distance trace from p. 23, showing varied speed targets and stop-and-go operating segments.</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" src="../assets/figures/manila-cumulative-energy.png" alt="Figure 4 — original engineering figure" ><figcaption class="mono">Figure 4. Original modelled cumulative energy trajectory from p. 33. It summarizes one simulation scenario rather than fleet-metered energy use.</figcaption></figure>
+<p>The reference specification uses an eCitaro battery example of <strong>396 kWh</strong>, but the report includes multiple configuration and trip-energy assumptions in different sections. Those values should not be combined into an exact certified range without the vehicle-version and duty-cycle boundaries being reconciled.</p>
+</div></section><section id="s4" class="art-sec section" data-section="04 Road excitation and pa"><div class="sec-label mono"><span>04</span> Road excitation and passenger comfort</div><div class="art-body">
+<p>To evaluate ride quality, the group created a <strong>quarter-car suspension model</strong> with sprung mass, unsprung mass, spring, damper and tyre response (pp. 38–55). Road irregularities were represented using a profile and frequency-domain description. Parametric scenarios examined tyre stiffness, suspension properties, sprung mass and vehicle speed; simulated responses were compared to understand the sensitivity of the passenger body motion.</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" src="../assets/figures/manila-suspension-response.png" alt="Figure 5 — original engineering figure" ><figcaption class="mono">Figure 5. Simulated quarter-car sprung/unsprung suspension response (p. 42). This is a modelling result, not a measured passenger accelerometer trace.</figcaption></figure>
+<p>Weighted RMS ride-acceleration metrics are discussed in the report using frequency weightings and an ISO-oriented comfort interpretation (pp. 53–55). The presentation reports values in a comfortable range for the selected setup. Such a result is <strong>model- and weighting-dependent</strong>; it does not by itself certify passenger comfort in actual Manila traffic or road conditions.</p>
+</div></section><section id="s5" class="art-sec section" data-section="05 Charging, operations a"><div class="sec-label mono"><span>05</span> Charging, operations and environmental scenario</div><div class="art-body">
+<p>The report compares depot charging with <strong>opportunity pantograph charging</strong>, including the planning of charging points, energy replenishment and fleet scheduling (pp. 56–65). The poster proposes <strong>two pantograph charging points and four depot-charging points</strong> for its illustrative deployment. The group also considered traffic signals, maintenance, a cost-benefit model and an emissions comparison against the jeepney baseline (pp. 66–75). Battery energy use, charging losses, electricity-grid intensity and operating hours materially affect the scenario's findings.</p>
+</div></section><section id="s6" class="art-sec section" data-section="06 Selected results and e"><div class="sec-label mono"><span>06</span> Selected results and engineering implications</div><div class="art-body">
+<p>The most directly traceable outputs are a <strong>10.3 km proposed corridor</strong>, a <strong>42-minute modelled trip-time scenario</strong>, a defined electric-bus drive cycle, cumulative traction/energy plots, a quarter-car ride-comfort analysis and a charging-infrastructure concept. The individual figures are intentionally kept distinct: a route proposal is not an observed service-time gain; a comfort simulation is not an instrumented fleet test; and estimated emissions are not realized emission reductions.</p>
+</div></section><section id="s7" class="art-sec section" data-section="07 Limitations"><div class="sec-label mono"><span>07</span> Limitations</div><div class="art-body">
+<p>This is a student design study. The report mixes vehicle variants, energy assumptions and fleet estimates across chapters, and it does not supply independent validation of bus dynamics or a measured charging schedule. City traffic, dwell-time distributions, passenger loads, detailed charger utilization, battery degradation and local electricity mix should be revisited before applying the proposals to a real transport operator.</p>
+</div></section><section id="s8" class="art-sec section" data-section="08 Conclusion"><div class="sec-label mono"><span>08</span> Conclusion</div><div class="art-body">
+<p>The project demonstrates <strong>multi-domain mobility engineering</strong>: translating a proposed urban service into a longitudinal drive cycle, examining regenerative power and battery demand, analysing suspension response, then connecting the vehicle model to charging, economics and environmental planning. The result is a structured feasibility proposal rather than evidence of an implemented Manila bus electrification scheme.</p>
+<p><strong>Attribution.</strong> Praveen Kumar Saisethuraman, Revathi Ramamurthy, Milad Nematpour and Masoumeh Zolfagharikiasari (Group 13, Electro Glide Transit).</p>
+<p><strong>Sources.</strong> Sustainable Transition from Jeepneys to Electric Buses in Manila, Group 13 Electro Glide Transit report (77 pp.) and one-page project poster. The figures shown below are cropped from the group report. Neither full report nor original simulation files are re-published here.</p></div></section>
+<nav class="pager" aria-label="More projects"><a href="railway-axle-failure-data-analysis.html"><span class="mono">← Previous</span><b>Railway axle crack investigation</b></a><a href="../index.html#projects" class="pg-all mono">All projects</a><a href="genoa-ic-to-ev-transition.html" class="pg-next"><span class="mono">Next →</span><b>Genoa Line 1 electrification</b></a></nav>
+</main>
+
+<footer id="contact" class="contact" data-section="Contact">
+  <div class="sec-label mono"><span>05</span> Contact / Mobility engineering</div>
+  <h2 class="contact-title" data-split>Engineering that <em>moves.</em></h2>
+  <p class="contact-who"><b>Praveen Kumar Saisethuraman</b><span>Milan, Italy | Mechanical Engineer focused on Mobility Engineering</span></p>
+  <ul class="contact-links" data-stagger>
+    <li class="has-copy"><a href="mailto:praveenkumar.saisethuraman@mail.polimi.it"><span class="mono">Email</span><b>praveenkumar.saisethuraman@mail.polimi.it</b></a><button type="button" class="copy-btn mono" data-copy="praveenkumar.saisethuraman@mail.polimi.it" aria-label="Copy email address">Copy</button></li>
+    <li class="has-copy"><a href="tel:+393513224497"><span class="mono">Phone</span><b>+39 3513224497</b></a><button type="button" class="copy-btn mono" data-copy="+39 3513224497" aria-label="Copy phone number">Copy</button></li>
+    <li><a href="https://www.linkedin.com/in/praveen-kumar-s" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>linkedin.com/in/praveen-kumar-s</b><i aria-hidden="true">↗</i></a></li>
+  </ul>
+  <div class="colophon mono">
+    <span>Selected works / 2026</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.share-btn').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.dataset.key, base=/github\.io$/.test(location.hostname)?location.href.split('#')[0]:'https://claude.ai/artifact/8USMaJxMSTypnPHP7gJcKE#'+k, label=b.textContent;
+  function done(t){b.textContent=t;setTimeout(function(){b.textContent=label},1800)}
+  try{navigator.clipboard.writeText(base).then(function(){done('Link copied')},function(){done(base)})}catch(e){done(base)}
+})});
+</script>
+<script src="../js/vendor/gsap.min.js"></script>
+<script src="../js/vendor/ScrollTrigger.min.js"></script>
+<script src="../js/vendor/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

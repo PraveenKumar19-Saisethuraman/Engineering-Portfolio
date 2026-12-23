@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="355" viewBox="0 0 850 355" role="img" aria-label="Modelled energy on reported drive cycle">
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<text x="30" y="42" fill="#173244" font-family="Arial,sans-serif" font-size="24" font-weight="bold">Modelled energy on reported drive cycle</text>
+<text x="30" y="68" fill="#526b7a" font-family="Arial,sans-serif" font-size="14">Reported output summary (slide 31); energy quantities in kWh</text>
+<text x="30" y="109" fill="#173244" font-family="Arial,sans-serif" font-size="15">Before regeneration</text>
+<rect x="250" y="92" width="500" height="27" rx="4" fill="#e2eaf0"/>
+<rect x="250" y="92" width="500.0" height="27" rx="4" fill="#287ea6"/>
+<text x="760" y="111" fill="#173244" font-size="16" font-family="Arial,sans-serif">22.44 kWh</text>
+<text x="30" y="167" fill="#173244" font-family="Arial,sans-serif" font-size="15">Recovered</text>
+<rect x="250" y="150" width="500" height="27" rx="4" fill="#e2eaf0"/>
+<rect x="250" y="150" width="155.5" height="27" rx="4" fill="#1ba79e"/>
+<text x="760" y="169" fill="#173244" font-size="16" font-family="Arial,sans-serif">6.98 kWh</text>
+<text x="30" y="225" fill="#173244" font-family="Arial,sans-serif" font-size="15">After regeneration</text>
+<rect x="250" y="208" width="500" height="27" rx="4" fill="#e2eaf0"/>
+<rect x="250" y="208" width="344.5" height="27" rx="4" fill="#e39254"/>
+<text x="760" y="227" fill="#173244" font-size="16" font-family="Arial,sans-serif">15.46 kWh</text>
+<text x="30" y="335" fill="#647988" font-family="Arial,sans-serif" font-size="12">The source slide labels the first number kW; treated here as cumulative energy from its plot.</text>
+</svg>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axle crack investigation — P. K. Saisethuraman</title>
+  <meta name="claude:search" content="An engineering portfolio for a mobility engineer, styled like a mechanical design portfolio: numbered sections, a progress rail, CAD renders with part callouts and a page per project with key figures, original plots, drawings and the full case-study write-up. Covers railway diagnostics, EV powertrains, mechanical design and autonomy, with light and dark modes.">
+  <meta name="description" content="Can axle-box acceleration separate a cracked axle from a worn or reference one, without mistaking speed or wear for a crack? A Python pipeline built to find out.">
+  <meta name="theme-color" content="#F8F9FA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/theme-dark.css">
+  <link rel="stylesheet" href="../css/renders.css">
+  <link rel="stylesheet" href="../css/engineering.css">
+  
+<script>
+    /* Pick the theme before first paint: saved choice → host/page theme flag → device setting. */
+    (function () {
+      var r = document.documentElement, m = null;
+      try { m = localStorage.getItem('pks-theme'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        var h = r.getAttribute('data-theme');
+        m = h === 'dark' || h === 'light' ? h : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+      r.setAttribute('data-mode', m);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F52BA'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F8F9FA' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="../index.html" class="mark" aria-label="Back to top">
+    <span class="mark-glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span>
+    <span class="mark-name">P. K. Saisethuraman</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+    <span class="knob" aria-hidden="true"></span>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z"/></svg>
+  </button>
+  <span class="coords mono">MILAN · 45.46°N 9.19°E</span>
+</header>
+<aside class="progress" aria-hidden="true">
+  <div class="progress-track"><div class="progress-fill"></div></div>
+  <ol class="progress-ticks"></ol>
+  <div class="progress-count mono"><span class="pc-cur">00</span><span class="pc-sep">/</span><span class="pc-tot">00</span></div>
+</aside>
+<main>
+<section id="top" class="project section art-head" data-section="02 Overview"><div class="art-top"><a class="back mono" href="../index.html#projects">← Selected projects</a><button type="button" class="share-btn mono" data-key="axle-crack">Copy link to this project</button></div><header class="proj-head"><div class="proj-index mono"><b>02</b> / Industry-linked academic project · Lucchini RS BU300 test bench</div><h1 class="proj-title" data-split>Axle crack investigation</h1><p class="proj-lede" data-fade>Can axle-box acceleration separate a cracked axle from a worn or reference one, without mistaking speed or wear for a crack? A Python pipeline built to find out.</p><div class="spec-row" data-fade><div><span class="mono">Data source</span><b>BU300 test bench</b></div><div><span class="mono">Stack</span><b>Python · Pandas</b></div><div><span class="mono">Signals</span><b>Axle-box, both sides</b></div><div><span class="mono">Results</span><b>Confidential</b></div></div></header><figure class="cover" data-fade><img src="../assets/covers/railway-axle-failure-data-analysis.jpg" alt="Project cover image: Railway axle crack investigation" decoding="async"><figcaption class="mono">Cover image · illustrative</figcaption></figure><dl class="art-meta" data-fade><div><dt class="mono">Application</dt><dd>Railway condition monitoring and mechanical integrity</dd></div><div><dt class="mono">Collaboration</dt><dd>Academic analytical project involving Lucchini RS test-bench data</dd></div><div><dt class="mono">Source of experimental data</dt><dd>BU300 test bench</dd></div><div><dt class="mono">Tools explored</dt><dd>Python, Pandas, NumPy, Seaborn, Plotly, exploratory vibration features, FFT, preliminary machine-learning preparation</dd></div></dl><div class="art-body art-intro"><p><strong>Praveen Kumar Saisethuraman</strong>  </p>
+<blockquote>
+<p><strong>Confidential industrial collaboration.</strong> The experimental data, derived results, plots, performance figures and source notebook are not distributed. This article communicates the engineering question and high-level analytical approach only. This work is <strong>not the author's MSc thesis</strong> on railway wheel-flat detection.</p>
+</blockquote>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Conceptual methodology for the axle crack study" src="../assets/figures/railway-axle-methodology.svg"><figcaption class="mono">Figure 1 — Original explanatory workflow diagram; it contains no data, experimental curves, test settings or observed model results.</figcaption></figure>
+</div><nav class="art-toc mono" aria-label="On this page"><a href="#s1">01 · Abstract</a><a href="#s2">02 · Engineering motivation</a><a href="#s3">03 · Experimental context and data governance</a><a href="#s4">04 · Data-analysis methodology</a><a href="#s5">05 · Engineering interpretation and review considerations</a><a href="#s6">06 · Confidentiality and result disclosure</a><a href="#s7">07 · Conclusion</a></nav></section>
+<section id="s1" class="art-sec section" data-section="01 Abstract"><div class="sec-label mono"><span>01</span> Abstract</div><div class="art-body">
+<p>The structural integrity of a railway wheelset axle is central to operational safety because repeated service loading can promote fatigue damage. Monitoring possible changes in axle-box vibration offers a route for investigating condition-related dynamic behaviour; however, interpreting these measurements is difficult because wheel wear, operating speed, wheel–rail interaction and measurement conditions can influence the same signals. This project examined the problem using an exploratory Python workflow developed around experimental axle-box acceleration data from the <strong>Lucchini RS BU300 test bench</strong>. The study involved separating reference and crack-related datasets, auditing data quality, sampling large records, comparing sensor channels and operating conditions, exploring vibration descriptors, and preparing data for possible predictive modelling. <strong>No confidential experimental result, trained-model performance, or failure classification claim is made in this public-oriented summary.</strong></p>
+<p><strong>Keywords:</strong> railway axle; crack investigation; vibration analysis; axle-box acceleration; condition monitoring; Python; exploratory data analysis; data quality.</p>
+</div></section><section id="s2" class="art-sec section" data-section="02 Engineering motivation"><div class="sec-label mono"><span>02</span> Engineering motivation</div><div class="art-body">
+<p>A railway axle carries cyclic mechanical loads. A transverse crack can affect local stiffness, and a rotating crack may alternately open and close under the changing bending stress field. This <em>crack-breathing</em> concept is a physical motivation for vibration-based crack investigation—not a measured conclusion established by this portfolio page. Other mechanisms, including progressive wear and varying operating conditions, may create changes in acceleration that resemble fault-associated signatures. A useful analysis must therefore separate differences that are linked to operating conditions from differences potentially linked to axle condition.</p>
+<p>The central engineering question was: <strong>Can axle-box acceleration data support a meaningful comparison between reference wheelset conditions and conditions associated with a transverse axle crack, without mistaking wear or speed effects for crack evidence?</strong></p>
+</div></section><section id="s3" class="art-sec section" data-section="03 Experimental context a"><div class="sec-label mono"><span>03</span> Experimental context and data governance</div><div class="art-body">
+<p>The work drew on experimental wheelset acceleration data associated with the <strong>BU300 test bench</strong> in the Lucchini RS collaboration. The notebook processes separate datasets corresponding broadly to crack-related and reference/wear-related conditions. It examines acceleration channels from both axle-box sides and associates records with operational metadata. The precise dataset inventory, individual defect states, operating points and measured values have been intentionally withheld.</p>
+<p>This is an <strong>independent railway axle-analysis project</strong>, distinct from the author's MSc railway wheel-flat thesis. It should not be described as a thesis chapter, thesis validation dataset or released Lucchini RS diagnostic product.</p>
+</div></section><section id="s4" class="art-sec section" data-section="04 Data-analysis methodol"><div class="sec-label mono"><span>04</span> Data-analysis methodology</div><div class="art-body">
+<h3>Dataset organisation</h3>
+<p>The latest supplied Jupyter notebook imports experimental tables with <strong>Pandas</strong>, keeping the crack-related and reference-condition records separate during exploratory analysis. This supports side-by-side examination of operating and condition categories without assuming that all acceleration changes arise from the same mechanism.</p>
+<h3>Data quality and preprocessing</h3>
+<p>The notebook checks data types and missing values, removes duplicate rows and checks for columns with no variation. These operations are important because defective metadata, repeated records and non-informative channels can distort comparative analyses or downstream modelling. They are data-processing steps, <strong>not evidence of an identified crack</strong>.</p>
+<h3>Stratified sampling and representativeness</h3>
+<p>Working with large acceleration tables motivated a stratified-sampling step to reduce computing demands. The notebook compares summary statistics, such as means and variances, before and after sampling. This is a practical check on distributional similarity, although agreement in summary statistics alone cannot establish that transient events and rare fault patterns are preserved. For future validation, the sampling unit and class/condition strata must be controlled carefully.</p>
+<h3>Exploratory comparisons</h3>
+<p>The analysis explores how measured acceleration varies between sensor axes, axle-box sides, condition groups and operating metadata. The notebook includes exploratory plotting approaches such as time histories, distribution comparisons, correlations and three-dimensional scatter plots. These are analytical techniques described here; the underlying figures have been intentionally excluded.</p>
+<h3>Derived vibration descriptors</h3>
+<p>The notebook constructs a resultant acceleration magnitude from orthogonal components and explores relationships between vibration magnitude, recorded conditions and operating speed. Such magnitude features can summarize multi-axis excitation, but they cannot by themselves distinguish crack effects from unrelated vibration sources.</p>
+<h3>Frequency and periodicity exploration</h3>
+<p>Exploratory FFT and rotating-wheel concepts appear in the notebook. Reliable spectral interpretation requires the <strong>correct acceleration time base and sampling frequency</strong>. Accordingly, no spectral peak, rotational-order correlation or physically validated frequency-domain finding is reproduced here.</p>
+<h3>Preparation for predictive modelling</h3>
+<p>The notebook defines candidate explanatory variables and a condition label for a preliminary supervised-learning setup, including a train/test partition. These steps show how a diagnostic model <em>might</em> be developed, but the supplied notebook does <strong>not</strong> demonstrate a complete, independently validated classifier or a credible remaining-useful-life predictor. In particular, records from the same physical test run should not be randomly divided across training and test sets without checking leakage: neighbouring samples may be highly correlated.</p>
+</div></section><section id="s5" class="art-sec section" data-section="05 Engineering interpreta"><div class="sec-label mono"><span>05</span> Engineering interpretation and review considerations</div><div class="art-body">
+<p>A defensible axle-crack investigation must account for <strong>operating-condition confounding</strong>, <strong>sensor-side asymmetry</strong>, <strong>time-series dependence</strong> and <strong>repeatability across independent acquisitions</strong>. A feature that separates conditions within one recorded dataset may not generalize to a different speed, wheelset, sensor mounting or test campaign. Numerical model quality therefore requires evaluation on appropriately separated runs or operating conditions, not just a randomly split collection of adjacent samples.</p>
+<p>The project demonstrates the construction of an exploratory data-analysis workflow and a structured approach to understanding the measurement problem. It does not publicly establish defect detectability, crack-size estimation accuracy, a production-ready monitoring algorithm, or any railway safety certification.</p>
+</div></section><section id="s6" class="art-sec section" data-section="06 Confidentiality and re"><div class="sec-label mono"><span>06</span> Confidentiality and result disclosure</div><div class="art-body">
+<p><strong>Results are confidential because the experimental work and data were associated with a collaboration involving Lucchini RS.</strong> This portfolio intentionally excludes:</p>
+<ul>
+<li>Raw BU300 acquisition files, private measurement channels and complete test metadata;</li>
+<li>Data-derived figures, distributions, feature rankings or condition-by-condition numerical comparisons;</li>
+<li>Model predictions, confusion matrices, accuracy values or any unreleased conclusions;</li>
+<li>The original Jupyter notebook, internal paths, company documentation and test-bench photographs.</li>
+</ul>
+<p>The workflow figure above is a conceptual illustration created specifically for this portfolio, <strong>not a visualization of industrial test data</strong>.</p>
+</div></section><section id="s7" class="art-sec section" data-section="07 Conclusion"><div class="sec-label mono"><span>07</span> Conclusion</div><div class="art-body">
+<p>This standalone project explored an important railway condition-monitoring question: how to interpret high-volume axle-box acceleration in the presence of multiple competing sources of vibration. The supplied notebook documents hands-on use of Python data processing, data-quality checks, stratified sampling, feature exploration and initial preparation for predictive analysis. Those methodological skills are transferable to railway reliability and condition-based maintenance. <strong>All experimental results remain unpublished and confidential.</strong></p>
+<p><strong>Source used for this summary:</strong> the latest user-provided notebook, <em>LucchiniRS- Axle Crack-Copy1.ipynb</em>. The source notebook itself is not included in this repository. Domain background on fatigue and crack breathing is explanatory context, not a claim that the notebook experimentally verified those mechanisms.</p></div></section>
+<nav class="pager" aria-label="More projects"><a href="railway-vibration-iso2631.html"><span class="mono">← Previous</span><b>Train vibration &amp; uncertainty</b></a><a href="../index.html#projects" class="pg-all mono">All projects</a><a href="manila-electric-bus-dynamics.html" class="pg-next"><span class="mono">Next →</span><b>Electric buses for Manila</b></a></nav>
+</main>
+
+<footer id="contact" class="contact" data-section="Contact">
+  <div class="sec-label mono"><span>05</span> Contact / Mobility engineering</div>
+  <h2 class="contact-title" data-split>Engineering that <em>moves.</em></h2>
+  <p class="contact-who"><b>Praveen Kumar Saisethuraman</b><span>Milan, Italy | Mechanical Engineer focused on Mobility Engineering</span></p>
+  <ul class="contact-links" data-stagger>
+    <li class="has-copy"><a href="mailto:praveenkumar.saisethuraman@mail.polimi.it"><span class="mono">Email</span><b>praveenkumar.saisethuraman@mail.polimi.it</b></a><button type="button" class="copy-btn mono" data-copy="praveenkumar.saisethuraman@mail.polimi.it" aria-label="Copy email address">Copy</button></li>
+    <li class="has-copy"><a href="tel:+393513224497"><span class="mono">Phone</span><b>+39 3513224497</b></a><button type="button" class="copy-btn mono" data-copy="+39 3513224497" aria-label="Copy phone number">Copy</button></li>
+    <li><a href="https://www.linkedin.com/in/praveen-kumar-s" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>linkedin.com/in/praveen-kumar-s</b><i aria-hidden="true">↗</i></a></li>
+  </ul>
+  <div class="colophon mono">
+    <span>Selected works / 2026</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.share-btn').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.dataset.key, base=/github\.io$/.test(location.hostname)?location.href.split('#')[0]:'https://claude.ai/artifact/8USMaJxMSTypnPHP7gJcKE#'+k, label=b.textContent;
+  function done(t){b.textContent=t;setTimeout(function(){b.textContent=label},1800)}
+  try{navigator.clipboard.writeText(base).then(function(){done('Link copied')},function(){done(base)})}catch(e){done(base)}
+})});
+</script>
+<script src="../js/vendor/gsap.min.js"></script>
+<script src="../js/vendor/ScrollTrigger.min.js"></script>
+<script src="../js/vendor/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

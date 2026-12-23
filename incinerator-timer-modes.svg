@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Four programmed timer intervals in the incinerator prototype</title><desc id="desc">Four selected control intervals: 3, 15, 30 and 45 minutes. These are software delays, not a measurement of processing performance.</desc>
+<rect width="960" height="500" rx="20" fill="#0a1525"/>
+<rect x="22" y="22" width="916" height="456" rx="16" fill="#12243a" stroke="#36546a"/>
+<text x="54" y="80" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#67e5cd" text-anchor="start">CONTROL PROGRAM</text>
+<text x="54" y="125" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#f1f7ff" text-anchor="start">Four time-delay selections</text>
+<text x="54" y="156" font-family="Arial, sans-serif" font-weight="500" font-size="17" fill="#b8c9d8" text-anchor="start">Intervals derived from the project code, NOT measured combustion times</text>
+<text x="55" y="238" font-family="Arial, sans-serif" font-weight="600" font-size="20" fill="#f1f7ff" text-anchor="start">Mode 1</text>
+<rect x="172" y="218" width="630" height="24" rx="8" fill="#263e52" opacity="1" />
+<rect x="172" y="218" width="42.0" height="24" rx="8" fill="#80adf8" opacity="1" />
+<text x="824" y="237" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#f1f7ff" text-anchor="start">3 min</text>
+<text x="55" y="298" font-family="Arial, sans-serif" font-weight="600" font-size="20" fill="#f1f7ff" text-anchor="start">Mode 2</text>
+<rect x="172" y="278" width="630" height="24" rx="8" fill="#263e52" opacity="1" />
+<rect x="172" y="278" width="210.0" height="24" rx="8" fill="#80adf8" opacity="1" />
+<text x="824" y="297" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#f1f7ff" text-anchor="start">15 min</text>
+<text x="55" y="358" font-family="Arial, sans-serif" font-weight="600" font-size="20" fill="#f1f7ff" text-anchor="start">Mode 3</text>
+<rect x="172" y="338" width="630" height="24" rx="8" fill="#263e52" opacity="1" />
+<rect x="172" y="338" width="420.0" height="24" rx="8" fill="#67e5cd" opacity="1" />
+<text x="824" y="357" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#f1f7ff" text-anchor="start">30 min</text>
+<text x="55" y="418" font-family="Arial, sans-serif" font-weight="600" font-size="20" fill="#f1f7ff" text-anchor="start">Mode 4</text>
+<rect x="172" y="398" width="630" height="24" rx="8" fill="#263e52" opacity="1" />
+<rect x="172" y="398" width="630.0" height="24" rx="8" fill="#67e5cd" opacity="1" />
+<text x="824" y="417" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#f1f7ff" text-anchor="start">45 min</text>
+</svg>

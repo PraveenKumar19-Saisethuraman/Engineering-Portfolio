@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compact incinerator — P. K. Saisethuraman</title>
+  <meta name="claude:search" content="An engineering portfolio for a mobility engineer, styled like a mechanical design portfolio: numbered sections, a progress rail, CAD renders with part callouts and a page per project with key figures, original plots, drawings and the full case-study write-up. Covers railway diagnostics, EV powertrains, mechanical design and autonomy, with light and dark modes.">
+  <meta name="description" content="An electrically heated sanitary-waste unit: enclosure CAD, relay-timer control electronics and a steady-state ANSYS thermal study.">
+  <meta name="theme-color" content="#F8F9FA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/theme-dark.css">
+  <link rel="stylesheet" href="../css/renders.css">
+  <link rel="stylesheet" href="../css/engineering.css">
+  
+<script>
+    /* Pick the theme before first paint: saved choice → host/page theme flag → device setting. */
+    (function () {
+      var r = document.documentElement, m = null;
+      try { m = localStorage.getItem('pks-theme'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        var h = r.getAttribute('data-theme');
+        m = h === 'dark' || h === 'light' ? h : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+      r.setAttribute('data-mode', m);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F52BA'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F8F9FA' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="../index.html" class="mark" aria-label="Back to top">
+    <span class="mark-glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span>
+    <span class="mark-name">P. K. Saisethuraman</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+    <span class="knob" aria-hidden="true"></span>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z"/></svg>
+  </button>
+  <span class="coords mono">MILAN · 45.46°N 9.19°E</span>
+</header>
+<aside class="progress" aria-hidden="true">
+  <div class="progress-track"><div class="progress-fill"></div></div>
+  <ol class="progress-ticks"></ol>
+  <div class="progress-count mono"><span class="pc-cur">00</span><span class="pc-sep">/</span><span class="pc-tot">00</span></div>
+</aside>
+<main>
+<section id="top" class="project section art-head" data-section="09 Overview"><div class="art-top"><a class="back mono" href="../index.html#projects">← Selected projects</a><button type="button" class="share-btn mono" data-key="incinerator">Copy link to this project</button></div><header class="proj-head"><div class="proj-index mono"><b>09</b> / Academic design &amp; fabrication · Kingston Engineering College · 2021</div><h1 class="proj-title" data-split>Compact incinerator</h1><p class="proj-lede" data-fade>An electrically heated sanitary-waste unit: enclosure CAD, relay-timer control electronics and a steady-state ANSYS thermal study.</p><div class="spec-row" data-fade><div><span class="mono">Timer modes</span><b>3 / 15 / 30 / 45 min</b></div><div><span class="mono">FEA range</span><b>150–201 °C</b></div><div><span class="mono">CAD</span><b>SolidWorks</b></div><div><span class="mono">Team</span><b>3 engineers</b></div></div></header><p class="slide-k mono">Product architecture</p><h3 class="slide-h" data-split>Inside the enclosure.</h3><div class="incin-slide">
+    <figure class="incin-view" data-fade>
+      <div class="turntable t-slow"><div class="render" data-bom="#bom03"><div class="render-canvas" style="aspect-ratio:957/1778;--ar:0.5382"><img class="base" src="../assets/renders/incin-exploded.webp" width="957" height="1778" alt="Incinerator, exploded CAD view" decoding="async"><div class="hs-layer"><button type="button" class="hs" data-part="door" style="left:50.0%;top:21.7%" aria-label="01 Loading access"><span class="hs-dot"></span><span class="hs-n">01</span></button><button type="button" class="hs" data-part="chamber" style="left:66.0%;top:78.0%" aria-label="03 Heating chamber"><span class="hs-dot"></span><span class="hs-n">03</span></button><button type="button" class="hs" data-part="encl" style="left:30.4%;top:70.3%" aria-label="04 Control enclosure"><span class="hs-dot"></span><span class="hs-n">04</span></button><button type="button" class="hs" data-part="coil" style="left:56.5%;top:42.7%" aria-label="05 Heating coil"><span class="hs-dot"></span><span class="hs-n">05</span></button></div></div></div></div>
+      <figcaption class="mono">Exploded CAD view</figcaption>
+    </figure>
+    <figure class="incin-view" data-fade>
+      <div class="turntable t-slow"><div class="render" data-bom="#bom03"><div class="render-canvas" style="aspect-ratio:957/1778;--ar:0.5382"><img class="base" src="../assets/renders/incin-assembled.webp" width="957" height="1778" alt="Incinerator, assembled view" decoding="async"><div class="hs-layer"><button type="button" class="hs" data-part="exhaust" style="left:66.3%;top:12.0%" aria-label="02 Exhaust"><span class="hs-dot"></span><span class="hs-n">02</span></button></div></div></div></div>
+      <figcaption class="mono">Assembled view</figcaption>
+    </figure>
+    <ol class="explode-steps lit-all" id="bom03" data-fade>
+      <li data-part="door"><img class="bom-thumb" src="../assets/renders/incin-part-door.webp" width="149" height="112" alt="" loading="lazy" decoding="async"><span class="mono">01</span> Loading access<i>Top lid and waste opening.</i></li>
+        <li data-part="exhaust"><img class="bom-thumb" src="../assets/renders/incin-part-exhaust.webp" width="49" height="115" alt="" loading="lazy" decoding="async"><span class="mono">02</span> Exhaust<i>Chimney connection.</i></li>
+        <li data-part="chamber"><img class="bom-thumb" src="../assets/renders/incin-part-chamber.webp" width="139" height="115" alt="" loading="lazy" decoding="async"><span class="mono">03</span> Heating chamber<i>Electrical heating and refractory lining.</i></li>
+        <li data-part="encl"><img class="bom-thumb" src="../assets/renders/incin-part-encl.webp" width="115" height="135" alt="" loading="lazy" decoding="async"><span class="mono">04</span> Control enclosure<i>External electronics and switching.</i></li>
+        <li data-part="coil"><img class="bom-thumb" src="../assets/renders/incin-part-coil.webp" width="156" height="69" alt="" loading="lazy" decoding="async"><span class="mono">05</span> Heating coil<i>Electrical heating element for the chamber.</i></li>
+    </ol>
+  </div>
+  <p class="slide-note mono">Presentation cutout based on the original CAD assembly.</p>
+
+  <dl class="art-meta" data-fade><div><dt class="mono">Scope</dt><dd>SolidWorks enclosure modeling, control-hardware packaging, timed relay logic, exploratory ANSYS steady-state thermal analysis and preliminary prototype evaluation.</dd></div><div><dt class="mono">Authors</dt><dd>Praveen Kumar S, Sanjay S and Srinath S.</dd></div></dl><div class="art-body art-intro"><p><strong>Engineering case study — BEng Mechanical Engineering group project (2021), Kingston Engineering College / Anna University</strong>  </p>
+<blockquote>
+<p><strong>Publication scope.</strong> This is a summary of selected design outputs and author-supplied images. The full academic report, original microcontroller code, simulation source and fabrication files are not shared. No safety certification or commercial operating performance is claimed.</p>
+</blockquote>
+</div><nav class="art-toc mono" aria-label="On this page"><a href="#s1">01 · Abstract</a><a href="#s2">02 · Engineering objective and design constraints</a><a href="#s3">03 · Engineering methodology</a><a href="#s4">04 · Mechanical design and components</a><a href="#s5">05 · Electrical-control integration</a><a href="#s6">06 · Numerical thermal analysis</a><a href="#s7">07 · Selected outcomes</a><a href="#s8">08 · Discussion, limitations and future scope</a><a href="#s9">09 · Conclusion and attribution</a></nav></section>
+<section id="s1" class="art-sec section" data-section="01 Abstract"><div class="sec-label mono"><span>01</span> Abstract</div><div class="art-body">
+<p>This group project examined a compact electrothermal sanitary-waste disposal prototype. Mechanical CAD, a resistance heater, insulated enclosure, removable ash collection and a relay-controlled timer were integrated conceptually. The selected results include original assembly and drawing images, a control-component CAD montage, reported time-delay modes and an ANSYS steady-state thermal screenshot. The report also describes an informal functional observation after fabrication, but does not provide independently verified emissions, treatment-capacity or safety results.</p>
+</div></section><section id="s2" class="art-sec section" data-section="02 Engineering objective "><div class="sec-label mono"><span>02</span> Engineering objective and design constraints</div><div class="art-body">
+<p>The project addressed the packaging of an electrically heated chamber in a compact, serviceable enclosure for institutional settings. The main design considerations were (i) controlled access for loading and waste removal, (ii) heating and thermal containment, (iii) placement of power/control hardware and (iv) a simple selectable timing mechanism. The design artwork shows a mobile cylindrical body, upper opening and vent, and front control compartment; those are <strong>CAD design features</strong>, not proof of certified performance.</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Exploded CAD views and the assembled incinerator prototype" src="../assets/figures/incinerator-exploded-cad-assembly.png"><figcaption class="mono">Figure 1. Original exploded and assembled views. The model separates the lid/insert components from the chamber, while the final view shows the controller housing and mobile base.</figcaption></figure>
+</div></section><section id="s3" class="art-sec section" data-section="03 Engineering methodolog"><div class="sec-label mono"><span>03</span> Engineering methodology</div><div class="art-body">
+<ol>
+<li>Define functional blocks for the chamber, heating element, insulated vessel, loading access and ash collection.</li>
+<li>Design and assemble the mechanical components in CAD, including enclosure and support details.</li>
+<li>Model selected electronic assemblies and place them relative to the control compartment.</li>
+<li>Implement and document four selectable software-timer commands controlling relay output states.</li>
+<li>Inspect temperature and heat flux on the CAD geometry with ANSYS steady-state thermal analysis.</li>
+<li>Document qualitative in-house functional observations. Do not substitute these for quantitative operating tests.</li>
+</ol>
+</div></section><section id="s4" class="art-sec section" data-section="04 Mechanical design and "><div class="sec-label mono"><span>04</span> Mechanical design and components</div><div class="art-body">
+<p>The original technical sheet records top, front and side projections along with an isometric assembled model. The enclosure includes an upper opening, exhaust tube, external electrical housing and base supports. The report discusses a nichrome resistance heater, insulating/refractory materials, and a removable ash collector. The figures do <strong>not</strong> verify the final material installation or release a manufacturing specification.</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Original CAD drawing with several views of the incinerator enclosure" src="../assets/figures/incinerator-original-cad-drawing.png"><figcaption class="mono">Figure 2. Original student engineering drawing with dimensioned views. Drawing dimensions are left in their original form because the unit basis and tolerances have not been independently checked.</figcaption></figure>
+</div></section><section id="s5" class="art-sec section" data-section="05 Electrical-control int"><div class="sec-label mono"><span>05</span> Electrical-control integration</div><div class="art-body">
+<p>The project documentation describes microcontroller command inputs driving relay-related outputs. The software chapter provides <strong>four user-selectable programmed intervals</strong>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th style="text-align: right;">Programmed delay</th>
+<th>Status of evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">3 minutes</td>
+<td>Software <code>delay(180000)</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">15 minutes</td>
+<td>Software <code>delay(900000)</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">30 minutes</td>
+<td>Software <code>delay(1800000)</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">45 minutes</td>
+<td>Software <code>delay(2700000)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>These values are code-defined output durations, <strong>not measured thermal treatment times</strong>. The available code does not establish closed-loop temperature control, a fail-safe shutdown system or a fully validated electrical wiring design.</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="CAD views of relay module, electronic boards, caster and fastener components" src="../assets/figures/incinerator-electronics-cad-detail.png"><figcaption class="mono">Figure 3. Original CAD component montage highlighting electrical-module packaging and supplementary mechanical elements. This is component-design evidence, not a circuit qualification report.</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Comparison of four software timer modes" src="../assets/figures/incinerator-timer-modes.svg"><figcaption class="mono">Figure 4. Timer-setting chart reconstructed from the report's control-code delays.</figcaption></figure>
+</div></section><section id="s6" class="art-sec section" data-section="06 Numerical thermal anal"><div class="sec-label mono"><span>06</span> Numerical thermal analysis</div><div class="art-body">
+<p>The original ANSYS screenshot displays three quantities for a <strong>steady-state</strong> modeled case: temperature, total heat flux and directional heat flux. The <em>displayed temperature legend</em> spans <strong>150–201.35°C</strong>, and the <em>displayed maximum total-heat-flux legend value</em> is <strong>0.6431 W/mm²</strong>. These are readings from the screenshot, <strong>not measured test temperatures or validated boundary-condition outputs</strong>.</p>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Original ANSYS temperature and heat flux study for the incinerator CAD geometry" src="../assets/figures/incinerator-ansys-thermal-plots.png"><figcaption class="mono">Figure 5. Original project-author-supplied ANSYS montage: temperature contour on top, total and directional heat flux below.</figcaption></figure>
+<p><strong>Engineering interpretation:</strong> The model presents nonuniform thermal behavior around the case geometry in one displayed simulation condition. Without the heater-power specification, convective/radiative assumptions, thermal contacts, property tables, convergence checks and thermocouple correlation, it would be misleading to infer actual chamber temperature, sterilization, energy consumption, combustion performance or user safety. The thermal screenshot is supplemental evidence separate from the 2021 written report.</p>
+</div></section><section id="s7" class="art-sec section" data-section="07 Selected outcomes"><div class="sec-label mono"><span>07</span> Selected outcomes</div><div class="art-body">
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Output</th>
+<th>What it demonstrates</th>
+<th>What it does not establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enclosure and exploded CAD</td>
+<td>Component arrangement and access concept</td>
+<td>Manufacturing tolerances or durability</td>
+</tr>
+<tr>
+<td>Electronic-component CAD</td>
+<td>Packaging and board layout</td>
+<td>Electrical-safety compliance</td>
+</tr>
+<tr>
+<td>Four programmed delays</td>
+<td>Implemented timer-selection logic</td>
+<td>Verified process completion or temperature regulation</td>
+</tr>
+<tr>
+<td>ANSYS thermal screenshot</td>
+<td>Modeled distribution and flux visualization</td>
+<td>Validated real-life temperature or combustion behavior</td>
+</tr>
+<tr>
+<td>In-house observation in report</td>
+<td>Preliminary team-reported function</td>
+<td>Repeatability, emissions compliance or certified treatment</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="s8" class="art-sec section" data-section="08 Discussion, limitation"><div class="sec-label mono"><span>08</span> Discussion, limitations and future scope</div><div class="art-body">
+<p>The project is strongest as an example of multidisciplinary prototype engineering: mechanical layout, heater technology, controller housing and timing logic have been considered within the same product concept. The evidence remains preliminary. Technical qualification would require measured temperature profiles under stated loads, thermal-model verification, electrical protection and interlock testing, exhaust and emission measurements, full risk assessment and repeatable treatment-cycle tests.</p>
+<p>The device should <strong>not</strong> be treated as a certified or recommended waste-treatment appliance on the strength of these images and report alone.</p>
+</div></section><section id="s9" class="art-sec section" data-section="09 Conclusion and attribu"><div class="sec-label mono"><span>09</span> Conclusion and attribution</div><div class="art-body">
+<p>The student team developed an incinerator concept with original design drawings, an assembled CAD model, timed relay-control logic and a supplemental steady-state thermal visualization. The written report describes fabrication and an initial visual operational check. Together, these are useful design-portfolio outputs while leaving important quantitative and regulatory questions unresolved.</p>
+<p><strong>Contributors:</strong> Praveen Kumar S; Sanjay S; Srinath S.<br />
+<strong>Source:</strong> <em>Design and Fabrication of Modified Sanitary Napkin Incinerator</em> (2021), design/software/results/conclusion chapters, and four author-supplied CAD/ANSYS figures. The full report, simulation source and original control code are withheld.</p></div></section>
+<nav class="pager" aria-label="More projects"><a href="autonomous-mobility-systems.html"><span class="mono">← Previous</span><b>Autonomous mobility systems</b></a><a href="../index.html#projects" class="pg-all mono">All projects</a><a href="railway-vibration-iso2631.html" class="pg-next"><span class="mono">Next →</span><b>Train vibration &amp; uncertainty</b></a></nav>
+</main>
+
+<footer id="contact" class="contact" data-section="Contact">
+  <div class="sec-label mono"><span>05</span> Contact / Mobility engineering</div>
+  <h2 class="contact-title" data-split>Engineering that <em>moves.</em></h2>
+  <p class="contact-who"><b>Praveen Kumar Saisethuraman</b><span>Milan, Italy | Mechanical Engineer focused on Mobility Engineering</span></p>
+  <ul class="contact-links" data-stagger>
+    <li class="has-copy"><a href="mailto:praveenkumar.saisethuraman@mail.polimi.it"><span class="mono">Email</span><b>praveenkumar.saisethuraman@mail.polimi.it</b></a><button type="button" class="copy-btn mono" data-copy="praveenkumar.saisethuraman@mail.polimi.it" aria-label="Copy email address">Copy</button></li>
+    <li class="has-copy"><a href="tel:+393513224497"><span class="mono">Phone</span><b>+39 3513224497</b></a><button type="button" class="copy-btn mono" data-copy="+39 3513224497" aria-label="Copy phone number">Copy</button></li>
+    <li><a href="https://www.linkedin.com/in/praveen-kumar-s" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>linkedin.com/in/praveen-kumar-s</b><i aria-hidden="true">↗</i></a></li>
+  </ul>
+  <div class="colophon mono">
+    <span>Selected works / 2026</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.share-btn').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.dataset.key, base=/github\.io$/.test(location.hostname)?location.href.split('#')[0]:'https://claude.ai/artifact/8USMaJxMSTypnPHP7gJcKE#'+k, label=b.textContent;
+  function done(t){b.textContent=t;setTimeout(function(){b.textContent=label},1800)}
+  try{navigator.clipboard.writeText(base).then(function(){done('Link copied')},function(){done(base)})}catch(e){done(base)}
+})});
+</script>
+<script src="../js/vendor/gsap.min.js"></script>
+<script src="../js/vendor/ScrollTrigger.min.js"></script>
+<script src="../js/vendor/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

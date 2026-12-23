@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Dark theme — always loaded; active when <html data-mode="dark"> (set by the toggle).
+   Gunmetal ground (slight blue bias), light ink, cobalt lifted for contrast.
+   Scoped to [data-mode], not [data-theme], so a host page's own theme flag can't fight the toggle.
+   ========================================================================== */
+:root[data-mode="dark"] {
+  --bg: #0B0F17;
+  --bg-2: #111723;
+  --paper: #151C2A;
+  --ink: #E7EBF2;
+  --ink-2: #B4BDCC;
+  --mute: #7F8A9D;
+  --line: #1E2634;
+  --line-2: #2C3648;
+  --cobalt: #5B8EF0;          /* #0F52BA is too dark to read on this ground; same hue, lifted */
+  --cobalt-2: #8DB0F6;
+  --cobalt-soft: rgba(91, 142, 240, .12);
+  --heat: #FF7A4D;
+  --chip: #E7EBF2;            /* light chips (callout numbers, FEA flags) */
+  --chip-ink: #0B0F17;
+  color-scheme: dark;
+}
+:root[data-mode="dark"] body { background: var(--bg); color: var(--ink); }
+:root[data-mode="dark"] ::selection { background: var(--cobalt); color: #0B0F17; }
+
+/* chrome */
+:root[data-mode="dark"] .topbar { background: rgba(11, 15, 23, .72); }
+:root[data-mode="dark"] .mark-glyph { background: #2F6BDB; }
+:root[data-mode="dark"] .btn-solid { background: #2F6BDB; }
+:root[data-mode="dark"] .btn-solid:hover { background: #4A82EA; box-shadow: 0 14px 30px -12px rgba(47, 107, 219, .55); }
+:root[data-mode="dark"] .btn-ghost { background: rgba(255, 255, 255, .02); }
+:root[data-mode="dark"] .btn-ghost:hover { border-color: var(--ink-2); }
+:root[data-mode="dark"] .titleblock { background: rgba(21, 28, 42, .72); }
+:root[data-mode="dark"] .progress-ticks li::before { background: var(--bg); }
+:root[data-mode="dark"] .progress-ticks li span { background: var(--paper); border-color: var(--line-2); }
+@media (max-width: 900px) {
+  :root[data-mode="dark"] .progress { background: rgba(21, 28, 42, .88); border-color: var(--line-2); }
+}
+
+/* panels & cards */
+:root[data-mode="dark"] .bom,
+:root[data-mode="dark"] .card { background: rgba(21, 28, 42, .55); }
+:root[data-mode="dark"] .card:hover { box-shadow: 0 24px 44px -30px rgba(0, 0, 0, .8); }
+:root[data-mode="dark"] .tool-grid li:hover,
+:root[data-mode="dark"] .contact-links a::before { background: var(--paper); }
+
+/* stages: contact shadow reads as a soft pool of dark, with a faint cobalt floor glow */
+:root[data-mode="dark"] .stage::before {
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent),
+              radial-gradient(closest-side, rgba(91, 142, 240, .08), transparent);
+}
+
+/* drawings: metal parts stay lit; edges darken slightly for crispness */
+/* :where() keeps these at base specificity so belt / centre-line / coil rules still win */
+:where(:root[data-mode="dark"]) .cad-svg path { stroke: rgba(8, 10, 14, .85); }
+:where(:root[data-mode="dark"]) .cad-svg path.fin { stroke: rgba(5, 8, 14, .3); }
+:root[data-mode="dark"] .cad-svg path.belt-f { stroke: #1A1F28; }
+:root[data-mode="dark"] .cad-svg path.belt-b { stroke: #232A35; }
+:root[data-mode="dark"] .cad-svg .dim-t { fill: var(--cobalt); }
+:root[data-mode="dark"] .cad-svg.focus .prim:not(.hl) { opacity: .16; }
+:root[data-mode="dark"] .cad-svg.focus .prim.hl { filter: none; }
+
+/* hotspots */
+:root[data-mode="dark"] .hs-dot { background: rgba(21, 28, 42, .92); border-color: var(--cobalt); box-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
+:root[data-mode="dark"] .hs-n { background: var(--chip); color: var(--chip-ink); }
+:root[data-mode="dark"] .hs.on .hs-dot::after,
+:root[data-mode="dark"] .hs:hover .hs-dot::after { background: var(--bg); }
+
+/* FEA */
+:root[data-mode="dark"] .fea-svg .fea-coil circle { stroke: rgba(5, 8, 14, .6); }
+:root[data-mode="dark"] .fea-flag circle { fill: var(--chip); stroke: var(--chip-ink); }
+:root[data-mode="dark"] .fea-flag path { stroke: var(--ink-2); }
+:root[data-mode="dark"] .fea-flag rect { fill: var(--chip); }
+:root[data-mode="dark"] .fea-flag text { fill: var(--chip-ink); }
+:root[data-mode="dark"] .fea-flag.max rect { fill: #E0464E; }
+:root[data-mode="dark"] .fea-flag.min rect { fill: #3F78E8; }
+:root[data-mode="dark"] .fea-flag.max text,
+:root[data-mode="dark"] .fea-flag.min text { fill: #fff; }

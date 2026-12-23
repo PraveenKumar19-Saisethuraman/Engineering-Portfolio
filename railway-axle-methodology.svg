@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+<title id="title">Conceptual workflow for railway axle crack investigation</title>
+<desc id="desc">Original non-data schematic: BU300 axle-box vibration context, data preparation, exploratory signal analysis, and model-readiness assessment. No test outputs.</desc>
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a2c"/><stop offset="1" stop-color="#132e43"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#69e0ce"/></marker></defs>
+<rect width="1200" height="470" rx="25" fill="url(#b)"/>
+<text x="52" y="64" fill="#f1fbff" font-family="Arial,sans-serif" font-size="29" font-weight="bold">Railway axle crack investigation</text>
+<text x="52" y="94" fill="#9cc0cf" font-family="Arial,sans-serif" font-size="17">Methodological overview · not experimental plots or findings</text>
+<g stroke="#418b94" stroke-width="2" fill="#112b40">
+<rect x="50" y="145" width="245" height="188" rx="18"/><rect x="335" y="145" width="245" height="188" rx="18"/><rect x="620" y="145" width="245" height="188" rx="18"/><rect x="905" y="145" width="245" height="188" rx="18"/>
+</g>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<text x="172" y="189" font-size="20" fill="#6ee9d5" font-weight="bold">01 · Measurement context</text>
+<text x="172" y="229" font-size="17" fill="#ecf8ff">BU300 test bench</text>
+<text x="172" y="256" font-size="17" fill="#bbd4df">Axle-box vibrations</text>
+<text x="172" y="284" font-size="15" fill="#94b6c4">Private industrial datasets</text>
+<text x="457" y="189" font-size="20" fill="#6ee9d5" font-weight="bold">02 · Data preparation</text>
+<text x="457" y="229" font-size="17" fill="#ecf8ff">Load and review</text>
+<text x="457" y="256" font-size="17" fill="#bbd4df">Clean · sample · compare</text>
+<text x="457" y="284" font-size="15" fill="#94b6c4">Check representativeness</text>
+<text x="742" y="189" font-size="20" fill="#6ee9d5" font-weight="bold">03 · Exploratory analysis</text>
+<text x="742" y="229" font-size="17" fill="#ecf8ff">Axes and side comparison</text>
+<text x="742" y="256" font-size="17" fill="#bbd4df">Vibration features</text>
+<text x="742" y="284" font-size="15" fill="#94b6c4">Speed / condition effects</text>
+<text x="1027" y="189" font-size="20" fill="#6ee9d5" font-weight="bold">04 · Model preparation</text>
+<text x="1027" y="229" font-size="17" fill="#ecf8ff">Feature / target definition</text>
+<text x="1027" y="256" font-size="17" fill="#bbd4df">Validation planning</text>
+<text x="1027" y="284" font-size="15" fill="#94b6c4">No published model result</text>
+</g>
+<g stroke="#69e0ce" stroke-width="3" marker-end="url(#arrow)"><path d="M298 239H328"/><path d="M583 239H613"/><path d="M868 239H898"/></g>
+<rect x="50" y="376" width="1100" height="54" rx="13" fill="#0a1828" stroke="#2b5266"/><text x="600" y="410" text-anchor="middle" fill="#d3e8ee" font-family="Arial,sans-serif" font-size="17">Confidentiality boundary: no raw signals, test outputs, defect measurements, training data, or model performance disclosed.</text>
+</svg>

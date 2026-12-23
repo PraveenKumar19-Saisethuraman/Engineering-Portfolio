@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On-board battery sizing — P. K. Saisethuraman</title>
+  <meta name="claude:search" content="An engineering portfolio for a mobility engineer, styled like a mechanical design portfolio: numbered sections, a progress rail, CAD renders with part callouts and a page per project with key figures, original plots, drawings and the full case-study write-up. Covers railway diagnostics, EV powertrains, mechanical design and autonomy, with light and dark modes.">
+  <meta name="description" content="Sizing a bus battery means sizing the service around it: consumption, MATLAB state-of-charge simulation, charging windows, fleet mix and depot solar.">
+  <meta name="theme-color" content="#F8F9FA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/theme-dark.css">
+  <link rel="stylesheet" href="../css/renders.css">
+  <link rel="stylesheet" href="../css/engineering.css">
+  
+<script>
+    /* Pick the theme before first paint: saved choice → host/page theme flag → device setting. */
+    (function () {
+      var r = document.documentElement, m = null;
+      try { m = localStorage.getItem('pks-theme'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        var h = r.getAttribute('data-theme');
+        m = h === 'dark' || h === 'light' ? h : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+      r.setAttribute('data-mode', m);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F52BA'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F8F9FA' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="../index.html" class="mark" aria-label="Back to top">
+    <span class="mark-glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span>
+    <span class="mark-name">P. K. Saisethuraman</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+    <span class="knob" aria-hidden="true"></span>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z"/></svg>
+  </button>
+  <span class="coords mono">MILAN · 45.46°N 9.19°E</span>
+</header>
+<aside class="progress" aria-hidden="true">
+  <div class="progress-track"><div class="progress-fill"></div></div>
+  <ol class="progress-ticks"></ol>
+  <div class="progress-count mono"><span class="pc-cur">00</span><span class="pc-sep">/</span><span class="pc-tot">00</span></div>
+</aside>
+<main>
+<section id="top" class="project section art-head" data-section="05 Overview"><div class="art-top"><a class="back mono" href="../index.html#projects">← Selected projects</a><button type="button" class="share-btn mono" data-key="battery-sizing">Copy link to this project</button></div><header class="proj-head"><div class="proj-index mono"><b>05</b> / MSc team project · Mobility Infrastructures &amp; Services · with ATM Milan</div><h1 class="proj-title" data-split>On-board battery sizing</h1><p class="proj-lede" data-fade>Sizing a bus battery means sizing the service around it: consumption, MATLAB state-of-charge simulation, charging windows, fleet mix and depot solar.</p><div class="spec-row" data-fade><div><span class="mono">Partner</span><b>ATM Milan</b></div><div><span class="mono">Tool</span><b>MATLAB</b></div><div><span class="mono">Model</span><b>SoC over duty</b></div><div><span class="mono">Scope</span><b>Fleet + PV</b></div></div></header><figure class="cover" data-fade><img src="../assets/covers/onboard-battery-storage-estimation.jpg" alt="Project cover image: On-board battery sizing" decoding="async"><figcaption class="mono">Cover image · illustrative</figcaption></figure><dl class="art-meta" data-fade><div><dt class="mono">Project type</dt><dd>Industry-linked academic team project</dd></div><div><dt class="mono">Context</dt><dd>Mobility: Infrastructures and Services · MSc Mobility Engineering · Politecnico di Milano</dd></div><div><dt class="mono">Collaboration</dt><dd>Azienda Trasporti Milanesi (ATM)</dd></div><div><dt class="mono">Engineering methods</dt><dd>MATLAB · Battery storage assessment · SoC modelling · Duty-cycle analysis · Opportunity charging · Fleet energy planning · Techno-economic scenario analysis · Solar energy integration</dd></div><div><dt class="mono">Publication</dt><dd>Engineering methodology only — results withheld.</dd></div></dl><div class="art-body art-intro"><p><strong>Praveen Kumar Saisethuraman</strong>  </p>
+<blockquote>
+<p><strong>Confidentiality notice.</strong> Confidential industry-linked academic project. This journal presents the engineering question and a high-level description of the analytical methodology only. All partner-provided data, project-specific parameters, numerical and qualitative findings, operational recommendations, original figures, reports, presentation slides and model files are intentionally withheld. No implementation or performance claim is made.</p>
+</blockquote>
+</div><nav class="art-toc mono" aria-label="On this page"><a href="#s1">01 · Abstract</a><a href="#s2">02 · Introduction and engineering objectives</a><a href="#s3">03 · Input categories and system constraints</a><a href="#s4">04 · Preliminary energy and battery analysis</a><a href="#s5">05 · MATLAB-based battery autonomy analysis</a><a href="#s6">06 · Opportunity charging and energy-management strategies</a><a href="#s7">07 · Fleet configuration and energy planning</a><a href="#s8">08 · Renewable energy integration</a><a href="#s9">09 · Discussion and limitations</a><a href="#s10">10 · Conclusion and engineering scope</a><a href="#s11">11 · Attribution and publication boundary</a></nav></section>
+<section id="s1" class="art-sec section" data-section="01 Abstract"><div class="sec-label mono"><span>01</span> Abstract</div><div class="art-body">
+<p>Battery storage sizing for urban electric buses is a system-level problem involving vehicle energy requirements, duty schedules, usable battery energy and charging infrastructure. This academic team project, carried out in collaboration with Azienda Trasporti Milanesi (ATM), investigated how these elements can be assessed together through consumption analysis, MATLAB-based battery autonomy simulations and alternative fleet and charging scenarios. The study also explored electricity procurement and renewable energy integration as complementary aspects of transport electrification. This portfolio article describes the scope and methodology without reproducing confidential inputs, outputs or conclusions.</p>
+<p><strong>Keywords:</strong> Battery electric buses (BEBs); battery sizing; state of charge (SoC); opportunity charging; fleet energy planning; MATLAB; renewable energy integration.</p>
+</div></section><section id="s2" class="art-sec section" data-section="02 Introduction and engin"><div class="sec-label mono"><span>02</span> Introduction and engineering objectives</div><div class="art-body">
+<p>The transition from internal-combustion buses to battery electric buses (BEBs) requires the energy-storage system to be sized alongside the service it must deliver. Battery capacity, vehicle mass, route energy demand, recharging opportunities and infrastructure constraints must therefore be considered as interdependent design variables.</p>
+<p>The central engineering question was how to assess the suitability of on-board storage for urban bus duty cycles while considering operating requirements and the financial sustainability of fleet electrification. The group examined this question at both individual-vehicle and fleet-system levels.</p>
+</div></section><section id="s3" class="art-sec section" data-section="03 Input categories and s"><div class="sec-label mono"><span>03</span> Input categories and system constraints</div><div class="art-body">
+<p>The study considered vehicle characteristics, battery characteristics, energy-consumption records, duty schedules, on-route and off-route travel, charging technology and infrastructure availability. Arrival and departure information was used to define potential charging windows.</p>
+<p>Depot charging and opportunity charging (OC) were treated as different operational mechanisms. The analysis considered compatibility, charger availability, effective dwell time, connection and disconnection time, and the need to preserve the intended level of service. The actual fleet composition, routes, timetables, charger locations and technical ratings are excluded.</p>
+</div></section><section id="s4" class="art-sec section" data-section="04 Preliminary energy and"><div class="sec-label mono"><span>04</span> Preliminary energy and battery analysis</div><div class="art-body">
+<p>Energy consumption per unit distance was examined using descriptive statistics, seasonal groupings and distribution comparisons. The workflow included examining anomalous observations and considering the possible influence of heating and air conditioning on energy requirements. Distance and consumption were also investigated together using exploratory correlation analysis.</p>
+<p>Battery gravimetric energy density was considered as a measure of stored energy relative to battery mass. Hourly electricity price patterns were examined as a separate input to charging strategy assessment. No operator data, historical prices selected for the study, statistics or comparative observations are reproduced.</p>
+</div></section><section id="s5" class="art-sec section" data-section="05 MATLAB-based battery a"><div class="sec-label mono"><span>05</span> MATLAB-based battery autonomy analysis</div><div class="art-body">
+<p>Route and duty-schedule simulations in MATLAB were used to investigate battery state of charge (SoC) over a service period. The study defined demanding duty scenarios based on total travel distance, including movement outside the passenger route. Simplified speed-distance profiles and vehicle resistance terms were used to represent urban operation.</p>
+<p>The analysis considered aerodynamic and rolling resistance, simplified grade and curvature effects, vehicle energy consumption and available charging periods. The battery energy balance was evaluated within an assumed usable SoC window. Different vehicle and charging scenarios were investigated using the same general framework.</p>
+<p>As a generic engineering explanation, the battery energy balance can be expressed as stored energy at the next step = current stored energy − net energy consumed + energy received from charging. SoC is the stored energy expressed relative to the reference battery capacity. This identity is provided for context only; it is not the project's model equation, calibration or implementation.</p>
+<p>Model assumptions and constraints were considered explicitly, including simplifications of stop spacing and traffic conditions. The baseline route simulations did not explicitly model all charger-contention interactions between vehicles. Numerical assumptions, simulation trajectories, capacity estimates and feasibility outcomes are withheld.</p>
+</div></section><section id="s6" class="art-sec section" data-section="06 Opportunity charging a"><div class="sec-label mono"><span>06</span> Opportunity charging and energy-management strategies</div><div class="art-body">
+<p>The study compared a charging policy that uses available charging windows with a state-of-charge-dependent charging policy. The analytical objective was to investigate charging frequency, energy availability, reserve margins and service continuity under alternative operational conditions.</p>
+<p>Charging feasibility was considered in relation to scheduled dwell time and infrastructure availability. Potential disruptions and competing infrastructure demands were part of the engineering discussion. No actual charging thresholds, proposed operating rules, route-specific findings or charger requirements are published.</p>
+</div></section><section id="s7" class="art-sec section" data-section="07 Fleet configuration an"><div class="sec-label mono"><span>07</span> Fleet configuration and energy planning</div><div class="art-body">
+<p>The fleet-level analysis linked duty-schedule requirements with vehicle characteristics through an assumed vehicle assignment, rather than treating the assignment as verified operational dispatch data. This provided a basis for studying daily travel requirements, usable battery energy and the division of charging demand between depot and on-route facilities.</p>
+<p>Alternative combinations of storage capacity, fleet size and duty allocation were examined as hypothetical planning scenarios. The assessment considered vehicle mass, additional off-route travel, fleet investment, depot requirements and service constraints. Vehicle-to-grid (V2G) was discussed as a possible future integration concept, not as an implemented or validated system. All actual scenario configurations and comparative findings remain confidential.</p>
+</div></section><section id="s8" class="art-sec section" data-section="08 Renewable energy integ"><div class="sec-label mono"><span>08</span> Renewable energy integration</div><div class="art-body">
+<p>The study also examined a prospective photovoltaic energy-supply scenario at depot level. The methodological scope included solar irradiation, electricity demand, timing of generation relative to charging, and the possible role of grid exchange or stationary storage.</p>
+<p>Electricity procurement and potential generation were considered together as part of a broader energy-planning exercise. This overview makes no claim about solar installation size, generation yield, energy savings, investment cost, profitability or implementation feasibility.</p>
+</div></section><section id="s9" class="art-sec section" data-section="09 Discussion and limitat"><div class="sec-label mono"><span>09</span> Discussion and limitations</div><div class="art-body">
+<p>The work was an academic scenario assessment, not an operator-approved battery-sizing specification or deployment plan. Its simplified driving profiles, assumed vehicle assignments and scenario boundaries limit the extent to which its simulations could directly represent real operations.</p>
+<p>Any future operational use would require validated vehicle and duty data, explicit infrastructure availability checks, battery operating constraints and a complete techno-economic assessment. These are general requirements for further engineering validation, not findings or recommendations for the collaborating operator.</p>
+<p>The original study results and their interpretation are deliberately not presented. No anonymised results, derived values or reconstructed result figures are included.</p>
+</div></section><section id="s10" class="art-sec section" data-section="10 Conclusion and enginee"><div class="sec-label mono"><span>10</span> Conclusion and engineering scope</div><div class="art-body">
+<p>The project combined vehicle-level battery autonomy modelling with charging-infrastructure analysis, fleet energy planning and exploration of renewable energy supply. It demonstrates the scope of the team's systems-engineering approach to battery-electric public transport without disclosing the results of the confidential study.</p>
+<p>Engineering methods covered include MATLAB simulation, energy-consumption analysis, SoC modelling, battery storage assessment, scenario comparison, duty-cycle analysis and charging-infrastructure planning. This summary describes collective academic work and does not assign individual contributions that the source documents do not establish.</p>
+</div></section><section id="s11" class="art-sec section" data-section="11 Attribution and public"><div class="sec-label mono"><span>11</span> Attribution and publication boundary</div><div class="art-body">
+<p>This is a portfolio engineering journal based on a collaborative academic project, not a peer-reviewed journal publication. Academic team: Lorenzo Garbagnati, Francesca Nadalini, Revathi Ramamurthy and Praveen Kumar Saisethuraman. Course: Mobility: Infrastructures and Services, Politecnico di Milano; industry collaboration: ATM.</p>
+<p>Source basis: the team's supplied academic report and accompanying presentation. Both are retained outside GitHub. No source attachments, original tables, charts, screenshots, student identification numbers, results or editable project files are included. The existing cover is illustrative imagery, not evidence from the study. External sharing remains subject to applicable institutional and collaborator permissions.</p></div></section>
+<nav class="pager" aria-label="More projects"><a href="genoa-ic-to-ev-transition.html"><span class="mono">← Previous</span><b>Genoa Line 1 electrification</b></a><a href="../index.html#projects" class="pg-all mono">All projects</a><a href="heavy-duty-hybrid-emissions.html" class="pg-next"><span class="mono">Next →</span><b>Heavy-duty hybrid emissions</b></a></nav>
+</main>
+
+<footer id="contact" class="contact" data-section="Contact">
+  <div class="sec-label mono"><span>05</span> Contact / Mobility engineering</div>
+  <h2 class="contact-title" data-split>Engineering that <em>moves.</em></h2>
+  <p class="contact-who"><b>Praveen Kumar Saisethuraman</b><span>Milan, Italy | Mechanical Engineer focused on Mobility Engineering</span></p>
+  <ul class="contact-links" data-stagger>
+    <li class="has-copy"><a href="mailto:praveenkumar.saisethuraman@mail.polimi.it"><span class="mono">Email</span><b>praveenkumar.saisethuraman@mail.polimi.it</b></a><button type="button" class="copy-btn mono" data-copy="praveenkumar.saisethuraman@mail.polimi.it" aria-label="Copy email address">Copy</button></li>
+    <li class="has-copy"><a href="tel:+393513224497"><span class="mono">Phone</span><b>+39 3513224497</b></a><button type="button" class="copy-btn mono" data-copy="+39 3513224497" aria-label="Copy phone number">Copy</button></li>
+    <li><a href="https://www.linkedin.com/in/praveen-kumar-s" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>linkedin.com/in/praveen-kumar-s</b><i aria-hidden="true">↗</i></a></li>
+  </ul>
+  <div class="colophon mono">
+    <span>Selected works / 2026</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.share-btn').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.dataset.key, base=/github\.io$/.test(location.hostname)?location.href.split('#')[0]:'https://claude.ai/artifact/8USMaJxMSTypnPHP7gJcKE#'+k, label=b.textContent;
+  function done(t){b.textContent=t;setTimeout(function(){b.textContent=label},1800)}
+  try{navigator.clipboard.writeText(base).then(function(){done('Link copied')},function(){done(base)})}catch(e){done(base)}
+})});
+</script>
+<script src="../js/vendor/gsap.min.js"></script>
+<script src="../js/vendor/ScrollTrigger.min.js"></script>
+<script src="../js/vendor/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
