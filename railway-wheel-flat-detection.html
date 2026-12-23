@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/theme-dark.css">
-  <link rel="stylesheet" href="../css/renders.css">
-  <link rel="stylesheet" href="../css/engineering.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <link rel="stylesheet" href="renders.css">
+  <link rel="stylesheet" href="engineering.css">
   
 <script>
     /* Pick the theme before first paint: saved choice → host/page theme flag → device setting. */
@@ -32,14 +32,14 @@
 <body>
 
 <header class="topbar">
-  <a href="../index.html" class="mark" aria-label="Back to top">
+  <a href="index.html" class="mark" aria-label="Back to top">
     <span class="mark-glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span>
     <span class="mark-name">P. K. Saisethuraman</span>
   </a>
   <nav class="topnav" aria-label="Sections">
-    <a href="../index.html#about">About</a>
-    <a href="../index.html#experience">Experience</a>
-    <a href="../index.html#projects">Projects</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="index.html#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
   <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
@@ -55,10 +55,10 @@
   <div class="progress-count mono"><span class="pc-cur">00</span><span class="pc-sep">/</span><span class="pc-tot">00</span></div>
 </aside>
 <main>
-<section id="top" class="project section art-head" data-section="Exp Overview"><div class="art-top"><a class="back mono" href="../index.html#experience">← Experience</a><button type="button" class="share-btn mono" data-key="wheel-flat-thesis">Copy link to this project</button></div><header class="proj-head"><div class="proj-index mono"><b>MSc research · Experience</b> / MSc thesis · Politecnico di Milano · 2025–2026 · Lucchini RS collaboration</div><h1 class="proj-title" data-split>Railway wheel-flat detection</h1><p class="proj-lede" data-fade>Automatic hybrid detection of railway wheel-flats from axle-box acceleration data: signal processing, machine learning and physics-informed diagnostic reasoning.</p><div class="spec-row" data-fade><div><span class="mono">Type</span><b>MSc thesis</b></div><div><span class="mono">Partner</span><b>Lucchini RS</b></div><div><span class="mono">Signal</span><b>Axle-box acceleration</b></div><div><span class="mono">Approach</span><b>ML + physics</b></div></div></header><figure class="cover small" data-fade><img src="../assets/covers/railway-wheel-flat-detection.jpg" alt="Project cover image: Wheel-flat detection" decoding="async"><figcaption class="mono">Cover image · illustrative</figcaption></figure><dl class="art-meta" data-fade><div><dt class="mono">Publication boundary</dt><dd>no thesis results, accuracy figures, diagnostic event counts, raw data, experiment details, model comparisons, implementation code, or charts are included in this portfolio. The full findings remain private pending explicit publication permission.</dd></div></dl><p class="art-link" data-fade><a class="btn btn-solid" href="https://www.politesi.polimi.it/handle/10589/261195" target="_blank" rel="noopener">View the official thesis on Politesi ↗</a></p><div class="art-body art-intro"><p><strong>MSc research · Public-facing description only</strong></p>
+<section id="top" class="project section art-head" data-section="Exp Overview"><div class="art-top"><a class="back mono" href="index.html#experience">← Experience</a><button type="button" class="share-btn mono" data-key="wheel-flat-thesis">Copy link to this project</button></div><header class="proj-head"><div class="proj-index mono"><b>MSc research · Experience</b> / MSc thesis · Politecnico di Milano · 2025–2026 · Lucchini RS collaboration</div><h1 class="proj-title" data-split>Railway wheel-flat detection</h1><p class="proj-lede" data-fade>Automatic hybrid detection of railway wheel-flats from axle-box acceleration data: signal processing, machine learning and physics-informed diagnostic reasoning.</p><div class="spec-row" data-fade><div><span class="mono">Type</span><b>MSc thesis</b></div><div><span class="mono">Partner</span><b>Lucchini RS</b></div><div><span class="mono">Signal</span><b>Axle-box acceleration</b></div><div><span class="mono">Approach</span><b>ML + physics</b></div></div></header><figure class="cover small" data-fade><img src="railway-wheel-flat-detection.jpg" alt="Project cover image: Wheel-flat detection" decoding="async"><figcaption class="mono">Cover image · illustrative</figcaption></figure><dl class="art-meta" data-fade><div><dt class="mono">Publication boundary</dt><dd>no thesis results, accuracy figures, diagnostic event counts, raw data, experiment details, model comparisons, implementation code, or charts are included in this portfolio. The full findings remain private pending explicit publication permission.</dd></div></dl><p class="art-link" data-fade><a class="btn btn-solid" href="https://www.politesi.polimi.it/handle/10589/261195" target="_blank" rel="noopener">View the official thesis on Politesi ↗</a></p><div class="art-body art-intro"><p><strong>MSc research · Public-facing description only</strong></p>
 <p>This research topic concerns the use of axle-box vibration measurements, signal processing and physical interpretation to support railway wheel-condition monitoring.</p></div></section>
 
-<nav class="pager" aria-label="More"><a href="../index.html#experience"><span class="mono">← Back</span><b>Experience</b></a><a href="../index.html#projects" class="pg-all mono">All projects</a><span></span></nav>
+<nav class="pager" aria-label="More"><a href="index.html#experience"><span class="mono">← Back</span><b>Experience</b></a><a href="index.html#projects" class="pg-all mono">All projects</a><span></span></nav>
 </main>
 
 <footer id="contact" class="contact" data-section="Contact">
@@ -83,9 +83,9 @@ document.querySelectorAll('.share-btn').forEach(function(b){b.addEventListener('
   try{navigator.clipboard.writeText(base).then(function(){done('Link copied')},function(){done(base)})}catch(e){done(base)}
 })});
 </script>
-<script src="../js/vendor/gsap.min.js"></script>
-<script src="../js/vendor/ScrollTrigger.min.js"></script>
-<script src="../js/vendor/lenis.min.js"></script>
-<script src="../js/main.js"></script>
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script src="lenis.min.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

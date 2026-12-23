@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/theme-dark.css">
-  <link rel="stylesheet" href="../css/renders.css">
-  <link rel="stylesheet" href="../css/engineering.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <link rel="stylesheet" href="renders.css">
+  <link rel="stylesheet" href="engineering.css">
   
 <script>
     /* Pick the theme before first paint: saved choice → host/page theme flag → device setting. */
@@ -32,14 +32,14 @@
 <body>
 
 <header class="topbar">
-  <a href="../index.html" class="mark" aria-label="Back to top">
+  <a href="index.html" class="mark" aria-label="Back to top">
     <span class="mark-glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span>
     <span class="mark-name">P. K. Saisethuraman</span>
   </a>
   <nav class="topnav" aria-label="Sections">
-    <a href="../index.html#about">About</a>
-    <a href="../index.html#experience">Experience</a>
-    <a href="../index.html#projects">Projects</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="index.html#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
   <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
@@ -55,7 +55,7 @@
   <div class="progress-count mono"><span class="pc-cur">00</span><span class="pc-sep">/</span><span class="pc-tot">00</span></div>
 </aside>
 <main>
-<section id="top" class="project section art-head" data-section="01 Overview"><div class="art-top"><a class="back mono" href="../index.html#projects">← Selected projects</a><button type="button" class="share-btn mono" data-key="train-vibration">Copy link to this project</button></div><header class="proj-head"><div class="proj-index mono"><b>01</b> / MSc measurement project · Individual · Prof. Alessandro Ferrero</div><h1 class="proj-title" data-split>Train vibration &amp; uncertainty</h1><p class="proj-lede" data-fade>Train-floor vibration logged with a smartphone over four days, turned into a band-limited RMS index with full Type-A uncertainty and a Monte Carlo check.</p><div class="spec-row" data-fade><div><span class="mono">Mean RMS</span><b>0.237 m/s²</b></div><div><span class="mono">Expanded U (k=2)</span><b>± 0.106 m/s²</b></div><div><span class="mono">Peak day</span><b>0.394 m/s²</b></div><div><span class="mono">Campaign</span><b>4 days · 3 axes</b></div></div></header><figure class="cover" data-fade><img src="../assets/covers/railway-vibration-iso2631.jpg" alt="Project cover image: Train vibration &amp; uncertainty" decoding="async"><figcaption class="mono">Cover image · illustrative</figcaption></figure><dl class="art-meta" data-fade><div><dt class="mono">Author</dt><dd>Praveen Kumar Saisethuraman</dd></div><div><dt class="mono">Academic context</dt><dd>Mobility Engineering · measurement / diagnostics project</dd></div><div><dt class="mono">Project presentation</dt><dd><em>Vibration Measurement and Uncertainty Analysis Using Smartphone Sensors (Phyphox)</em> · Prof. Alessandro Ferrero</dd></div><div><dt class="mono">Tools</dt><dd>phyphox, MATLAB, smartphone tri-axial MEMS acceleration, RMS, Type-A uncertainty, Monte Carlo</dd></div><div><dt class="mono">Scope</dt><dd>Four train-floor vibration measurements. This is an evidence-based case study, not a certified ISO 2631 conformity assessment.</dd></div></dl><div class="art-body art-intro"></div><nav class="art-toc mono" aria-label="On this page"><a href="#s1">01 · Abstract</a><a href="#s2">02 · Engineering objective</a><a href="#s3">03 · Experimental setup and coordinates</a><a href="#s4">04 · Signal-processing workflow</a><a href="#s5">05 · Original measured acceleration plots</a><a href="#s6">06 · Quantitative results</a><a href="#s7">07 · Type-A uncertainty (GUM-style)</a><a href="#s8">08 · Normal probability model and Monte Carlo</a><a href="#s9">09 · Metrological compatibility across days</a><a href="#s10">10 · Engineering interpretation and limitations</a><a href="#s11">11 · Conclusion</a><a href="#s12">12 · Source and attribution</a></nav></section>
+<section id="top" class="project section art-head" data-section="01 Overview"><div class="art-top"><a class="back mono" href="index.html#projects">← Selected projects</a><button type="button" class="share-btn mono" data-key="train-vibration">Copy link to this project</button></div><header class="proj-head"><div class="proj-index mono"><b>01</b> / MSc measurement project · Individual · Prof. Alessandro Ferrero</div><h1 class="proj-title" data-split>Train vibration &amp; uncertainty</h1><p class="proj-lede" data-fade>Train-floor vibration logged with a smartphone over four days, turned into a band-limited RMS index with full Type-A uncertainty and a Monte Carlo check.</p><div class="spec-row" data-fade><div><span class="mono">Mean RMS</span><b>0.237 m/s²</b></div><div><span class="mono">Expanded U (k=2)</span><b>± 0.106 m/s²</b></div><div><span class="mono">Peak day</span><b>0.394 m/s²</b></div><div><span class="mono">Campaign</span><b>4 days · 3 axes</b></div></div></header><figure class="cover" data-fade><img src="railway-vibration-iso2631.jpg" alt="Project cover image: Train vibration &amp; uncertainty" decoding="async"><figcaption class="mono">Cover image · illustrative</figcaption></figure><dl class="art-meta" data-fade><div><dt class="mono">Author</dt><dd>Praveen Kumar Saisethuraman</dd></div><div><dt class="mono">Academic context</dt><dd>Mobility Engineering · measurement / diagnostics project</dd></div><div><dt class="mono">Project presentation</dt><dd><em>Vibration Measurement and Uncertainty Analysis Using Smartphone Sensors (Phyphox)</em> · Prof. Alessandro Ferrero</dd></div><div><dt class="mono">Tools</dt><dd>phyphox, MATLAB, smartphone tri-axial MEMS acceleration, RMS, Type-A uncertainty, Monte Carlo</dd></div><div><dt class="mono">Scope</dt><dd>Four train-floor vibration measurements. This is an evidence-based case study, not a certified ISO 2631 conformity assessment.</dd></div></dl><div class="art-body art-intro"></div><nav class="art-toc mono" aria-label="On this page"><a href="#s1">01 · Abstract</a><a href="#s2">02 · Engineering objective</a><a href="#s3">03 · Experimental setup and coordinates</a><a href="#s4">04 · Signal-processing workflow</a><a href="#s5">05 · Original measured acceleration plots</a><a href="#s6">06 · Quantitative results</a><a href="#s7">07 · Type-A uncertainty (GUM-style)</a><a href="#s8">08 · Normal probability model and Monte Carlo</a><a href="#s9">09 · Metrological compatibility across days</a><a href="#s10">10 · Engineering interpretation and limitations</a><a href="#s11">11 · Conclusion</a><a href="#s12">12 · Source and attribution</a></nav></section>
 <section id="s1" class="art-sec section" data-section="01 Abstract"><div class="sec-label mono"><span>01</span> Abstract</div><div class="art-body">
 <p>The project assessed train-floor vibration using linear acceleration acquired with a smartphone and the phyphox application. During four measurement days, acceleration was recorded in three physical directions: lateral X, longitudinal Y and vertical Z. CSV files were processed with MATLAB to create time-domain plots, a combined band-limited RMS index, GUM-style Type-A uncertainty estimates, normal-model Monte Carlo simulations and pairwise day comparisons. The source slides report a mean value of <strong>0.23693075 m/s²</strong> and expanded uncertainty <strong>±0.10563008 m/s² (k = 2)</strong>; Day 2 exhibits the largest daily index (<strong>0.393764 m/s²</strong>).</p>
 <p><strong>Technical qualification:</strong> Although the slides call this an ISO 2631 weighted RMS, the displayed MATLAB code applies fourth-order Butterworth band-pass filtering, not the complete normative Wd/Wk weighting responses. The figures and numbers are therefore described as <strong>project-reported ISO-oriented band-limited RMS results</strong>. A full, validated ISO 2631 implementation would be necessary before any formal comfort or exposure classification.</p>
@@ -64,7 +64,7 @@
 <p>Train acceleration varies with track and vehicle dynamics, operating speed, suspension and traction/braking events. The work sought to (1) record repeatable smartphone-based acceleration on a train floor, (2) compare vibration over four separate days, and (3) quantify uncertainty in the resulting index. The presentation does not establish that the exact route, speed and passenger conditions were identical across all measurements.</p>
 </div></section><section id="s3" class="art-sec section" data-section="03 Experimental setup and"><div class="sec-label mono"><span>03</span> Experimental setup and coordinates</div><div class="art-body">
 <p>The smartphone was placed flat on the train floor and held in a fixed orientation. The presentation assigns <strong>X = lateral</strong>, <strong>Y = longitudinal</strong>, and <strong>Z = vertical</strong>. The app's “Acceleration (without g)” measurement reports gravity-compensated linear acceleration. Each daily measurement was exported in CSV format and processed offline in MATLAB with a common script. The sampling frequency was estimated from the timestamp column using <code>fs = 1 / mean(diff(t))</code>; the slides do not specify an independently verified value.</p>
-<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Original phyphox linear acceleration screenshot" src="../assets/figures/railway-phyphox-acceleration-capture.jpg"><figcaption class="mono">Figure 1. Original phyphox measurement screenshot, supplied in the project presentation.</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Original phyphox linear acceleration screenshot" src="railway-phyphox-acceleration-capture.jpg"><figcaption class="mono">Figure 1. Original phyphox measurement screenshot, supplied in the project presentation.</figcaption></figure>
 </div></section><section id="s4" class="art-sec section" data-section="04 Signal-processing work"><div class="sec-label mono"><span>04</span> Signal-processing workflow</div><div class="art-body">
 <p>The analysis sequence was <strong>phone acceleration → CSV → MATLAB → axis signals → band-limited acceleration → per-axis RMS → combined RMS → daily statistics</strong>.</p>
 <p>Unweighted RMS was introduced using the conventional definition:</p>
@@ -75,13 +75,13 @@
 </div></section><section id="s5" class="art-sec section" data-section="05 Original measured acce"><div class="sec-label mono"><span>05</span> Original measured acceleration plots</div><div class="art-body">
 <h3>Lateral (X-axis)</h3>
 <p>Day 2 shows the most sustained high-amplitude lateral motion among the shown records. Day 1 rises in activity during the middle of the recording; Day 4 is generally quieter apart from an isolated transient. Specific defects or route causes cannot be identified without synchronized operation metadata.</p>
-<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Four-day lateral acceleration comparison" src="../assets/figures/railway-vibration-lateral-four-days.png"><figcaption class="mono">Figure 2. Original lateral time histories, Days 1–4 (project MATLAB output).</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Four-day lateral acceleration comparison" src="railway-vibration-lateral-four-days.png"><figcaption class="mono">Figure 2. Original lateral time histories, Days 1–4 (project MATLAB output).</figcaption></figure>
 <h3>Longitudinal (Y-axis)</h3>
 <p>The longitudinal signals contain slow fluctuations and more abrupt changes, compatible with train acceleration/deceleration influences; the slide deck does not provide synchronized drive/brake signals to confirm causes.</p>
-<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Four-day longitudinal acceleration comparison" src="../assets/figures/railway-vibration-longitudinal-four-days.png"><figcaption class="mono">Figure 3. Original longitudinal acceleration time histories, Days 1–4.</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Four-day longitudinal acceleration comparison" src="railway-vibration-longitudinal-four-days.png"><figcaption class="mono">Figure 3. Original longitudinal acceleration time histories, Days 1–4.</figcaption></figure>
 <h3>Vertical (Z-axis)</h3>
 <p>The vertical traces show changing excitation envelopes and transients over each journey; Day 2 has the strongest sustained activity among the displayed examples and Day 4 tapers into a quieter segment.</p>
-<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Four-day vertical acceleration comparison" src="../assets/figures/railway-vibration-vertical-four-days.png"><figcaption class="mono">Figure 4. Original vertical acceleration time histories, Days 1–4.</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Four-day vertical acceleration comparison" src="railway-vibration-vertical-four-days.png"><figcaption class="mono">Figure 4. Original vertical acceleration time histories, Days 1–4.</figcaption></figure>
 </div></section><section id="s6" class="art-sec section" data-section="06 Quantitative results"><div class="sec-label mono"><span>06</span> Quantitative results</div><div class="art-body">
 <div class="tbl"><table>
 <thead>
@@ -114,7 +114,7 @@
 </tbody>
 </table></div>
 <p>Day 2's result is <strong>about 2.38 times</strong> Day 4's. This shows day-to-day variability in the <strong>recorded index</strong>, not a verified change in track condition or certified comfort category.</p>
-<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Four-day filtered RMS chart" src="../assets/figures/railway-vibration-daily-rms.png"><figcaption class="mono">Figure 5. Original daily RMS chart from the presentation. Axis wording follows the source; methodological limitations are discussed here.</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Four-day filtered RMS chart" src="railway-vibration-daily-rms.png"><figcaption class="mono">Figure 5. Original daily RMS chart from the presentation. Axis wording follows the source; methodological limitations are discussed here.</figcaption></figure>
 </div></section><section id="s7" class="art-sec section" data-section="07 Type-A uncertainty (GU"><div class="sec-label mono"><span>07</span> Type-A uncertainty (GUM-style)</div><div class="art-body">
 <p>The slide calculations can be reproduced from the four precision values:</p>
 <div class="tbl"><table>
@@ -150,13 +150,13 @@
 <p>The reported final result is <strong>0.23693 ± 0.10563 m/s²</strong> with <code>k = 2</code>. The presentation labels this approximately 95% coverage. With <strong>n = 4</strong>, that coverage should be treated as an assumption, not automatically an exact 95% frequentist interval. If the observations were independent normal draws from one common distribution with unknown variance, the 95% two-sided Student-t interval (df = 3) would be approximately <strong>[0.06885, 0.40501] m/s²</strong>. The observed day-to-day operating differences complicate the common-measurand assumption. Type-B uncertainty was not quantified.</p>
 </div></section><section id="s8" class="art-sec section" data-section="08 Normal probability mod"><div class="sec-label mono"><span>08</span> Normal probability model and Monte Carlo</div><div class="art-body">
 <p>The presentation constructs a normal model of the mean using the mean and standard uncertainty. A 100,000-sample Monte Carlo simulation then gives the reported 95% percentile interval <strong>[0.13359, 0.33986] m/s²</strong>, close to the analytical k = 2 expanded interval. This is a conditional confirmation of the <em>assumed model's computational behavior</em>, not independent verification of calibration, sampling assumptions or ISO compliance.</p>
-<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Normal probability density from presentation" src="../assets/figures/railway-vibration-normal-model.png"><figcaption class="mono">Figure 6. Presentation's normal model of the estimated index. The displayed threshold is not proof of compliance.</figcaption></figure>
-<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Monte Carlo validation histogram" src="../assets/figures/railway-vibration-monte-carlo.jpg"><figcaption class="mono">Figure 7. Original 100,000-draw Monte Carlo histogram and reference curve.</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Normal probability density from presentation" src="railway-vibration-normal-model.png"><figcaption class="mono">Figure 6. Presentation's normal model of the estimated index. The displayed threshold is not proof of compliance.</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Monte Carlo validation histogram" src="railway-vibration-monte-carlo.jpg"><figcaption class="mono">Figure 7. Original 100,000-draw Monte Carlo histogram and reference curve.</figcaption></figure>
 </div></section><section id="s9" class="art-sec section" data-section="09 Metrological compatibi"><div class="sec-label mono"><span>09</span> Metrological compatibility across days</div><div class="art-body">
 <p>The slide applies the normalized error expression</p>
 <p>[ E_n=\frac{|x_1-x_2|}{\sqrt{U(x_1)^2+U(x_2)^2}}. ]</p>
 <p>It reports <strong>Days 1–2, 2–3 and 2–4 as incompatible</strong> (<code>En &gt; 1</code>); all other pairs are shown as compatible. The per-day uncertainty values used in the pairwise calculation are not supplied, so exact <code>En</code> values have <strong>not</strong> been independently reconstructed.</p>
-<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Normalized error compatibility heatmap" src="../assets/figures/railway-vibration-compatibility.jpg"><figcaption class="mono">Figure 8. Original day-wise normalized error heatmap from the presentation.</figcaption></figure>
+<figure class="plate art-fig"><img loading="lazy" decoding="async" alt="Normalized error compatibility heatmap" src="railway-vibration-compatibility.jpg"><figcaption class="mono">Figure 8. Original day-wise normalized error heatmap from the presentation.</figcaption></figure>
 </div></section><section id="s10" class="art-sec section" data-section="10 Engineering interpreta"><div class="sec-label mono"><span>10</span> Engineering interpretation and limitations</div><div class="art-body">
 <p>The strongest evidence is a four-day field-measurement and analysis pipeline, with qualitative axis-specific time histories and day-wise dispersion. <strong>Day 2 is the clear high-vibration case in the processed index.</strong> However, a formal ISO 2631 assessment would require full Wd/Wk frequency weightings (not only band-pass filters), applicable directional combination conventions, controlled measurement position and sensor calibration, representative operation/exposure metadata, and appropriate handling of transient events. The current material also lacks raw CSVs and measured Type-B uncertainty sources (phone orientation error, sensor bias, gravity-removal artifacts, mounting repeatability).</p>
 <p>The k = 2 interval and the Monte Carlo interval share a normal approximation rather than constituting independent experimental validation. Treating the days as repeat measurements of the same stable measurand remains a working assumption because Day 2 differs substantially.</p>
@@ -165,7 +165,7 @@
 </div></section><section id="s12" class="art-sec section" data-section="12 Source and attribution"><div class="sec-label mono"><span>12</span> Source and attribution</div><div class="art-body">
 <p><strong>Primary project material:</strong> Praveen Kumar Saisethuraman, <em>Vibration Measurement and Uncertainty Analysis Using Smartphone Sensors (Phyphox)</em>, 19-slide academic presentation with Prof. Alessandro Ferrero. Figures 1–8 were extracted from the author's presentation. Full presentation and train CSV datasets are <strong>not</strong> included.</p>
 <p><strong>Methodological context:</strong> <a href="https://standards.iteh.ai/catalog/standards/iso/ca86d99a-070f-4d3e-a379-a4aa31d09132/iso-2631-1-1997">ISO 2631-1 overview</a> · <a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-3-type-evaluation-standard-uncertainty">NIST Type-A uncertainty</a> · <a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-b-coverage-factors">NIST coverage factors</a></p></div></section>
-<nav class="pager" aria-label="More projects"><a href="sanitary-napkin-incinerator.html"><span class="mono">← Previous</span><b>Sanitary waste incinerator</b></a><a href="../index.html#projects" class="pg-all mono">All projects</a><a href="railway-axle-failure-data-analysis.html" class="pg-next"><span class="mono">Next →</span><b>Railway axle crack investigation</b></a></nav>
+<nav class="pager" aria-label="More projects"><a href="sanitary-napkin-incinerator.html"><span class="mono">← Previous</span><b>Sanitary waste incinerator</b></a><a href="index.html#projects" class="pg-all mono">All projects</a><a href="railway-axle-failure-data-analysis.html" class="pg-next"><span class="mono">Next →</span><b>Railway axle crack investigation</b></a></nav>
 </main>
 
 <footer id="contact" class="contact" data-section="Contact">
@@ -190,9 +190,9 @@ document.querySelectorAll('.share-btn').forEach(function(b){b.addEventListener('
   try{navigator.clipboard.writeText(base).then(function(){done('Link copied')},function(){done(base)})}catch(e){done(base)}
 })});
 </script>
-<script src="../js/vendor/gsap.min.js"></script>
-<script src="../js/vendor/ScrollTrigger.min.js"></script>
-<script src="../js/vendor/lenis.min.js"></script>
-<script src="../js/main.js"></script>
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script src="lenis.min.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
